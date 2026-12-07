@@ -30,18 +30,25 @@ homepage:
     #底部链接
   footer:
     links:
-      - label: About
+      - label: 关于
         target: page
         value: about
-      - label: Bilibili
-        target: external
-        value: https://space.bilibili.com/478363715?spm_id_from=333.1007.0.0
-      - label: TikTok
-        target: external
-        value: https://v.douyin.com/FuLAAiIGZYU/
+        newTab: true
       - label: GitHub
         target: external
         value: https://github.com/Logic488
+        newTab: true
+      - label: Steam
+        target: external
+        value: https://steamcommunity.com/profiles/76561199032942309/
+        newTab: true
+      - label: 哔哩哔哩
+        target: external
+        value: https://space.bilibili.com/478363715?spm_id_from=333.1007.0.0
+        newTab: true
+      - label: 抖音
+        target: external
+        value: https://v.douyin.com/FuLAAiIGZYU/
         newTab: true
   singleColumnHomepage: false
   cardVisibility:
