@@ -3,7 +3,19 @@ profiles:
     kind: person
     name: Logic
     avatar: ""
-    bio: ""
+    bio: 热爱探索并学习新鲜事物，不断进化中——
     loc: ""
     link: ""
-    accounts: []
+    accounts:
+      - platform: 哔哩哔哩
+        handle: RedTractor
+        url: https://space.bilibili.com/478363715?spm_id_from=333.1007.0.0
+      - platform: 抖音
+        handle: 法拉利F1车队
+        url: https://v.douyin.com/FuLAAiIGZYU/
+      - platform: GitHub
+        handle: Logic488
+        url: https://github.com/Logic488
+      - platform: Steam
+        handle: 西雅图战神
+        url: https://steamcommunity.com/profiles/76561199032942309/

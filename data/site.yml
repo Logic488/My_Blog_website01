@@ -29,7 +29,6 @@ homepage:
     staleDays: 30
     #底部链接
   footer:
-    # links: []
     links:
       - label: About
         target: page
@@ -52,8 +51,8 @@ homepage:
 #站点的视觉默认值
 appearance:
   theme: follow
-  accent: "#10b981"   #链接、按钮和强调元素的颜色
-  font: sans  #正文字体：sans、serif 或 mono
+  accent: "#10b981" #链接、按钮和强调元素的颜色
+  font: sans #正文字体：sans、serif 或 mono
   locale: follow
   defaultPerformanceMode: auto
   # fontSources:
@@ -81,7 +80,7 @@ appearance:
 rss: true
 analytics:
   enabled: false
-  backend: ""
+  backend: "baidu"
   gaMeasurementId: ""
   cloudflareToken: ""
   umamiServerUrl: ""

@@ -1,8 +1,13 @@
-﻿---
+---
 title: About
 type: article
 visibility: visible
+lang: zh-CN
 ---
+欢迎来到Logic的个人网站！
 
-Welcome to my Chronicle blog. Edit this page in the CMS under **Pages**.
+本网站用于记录关于我的一切，包括工作、学习、生活等等。
 
+本人自认为热衷于探索新鲜事物，擅长学习新技能（自学了后端开发、blender3d建模等实用技能），兴趣爱好非常广泛，（包括电影、音乐、骑行，赛车、足球、游戏、烹饪、咖啡、数码、摄影等等等等），希望你可以在这里找到感兴趣的内容。
+
+网站底部有我常用且活跃的社交平台账号，Logic欢迎你的拜访，感谢支持！
