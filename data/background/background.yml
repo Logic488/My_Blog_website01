@@ -1,4 +1,29 @@
 # Chronicle — Site Background (images/videos are auto-discovered from this directory; metadata for rendering)
+mode: cover
+posX: 50
+posY: 50
+size: 100
+blur: 0
 baseColorLight: '' # Light-mode base background color (empty = theme default)
 baseColorDark: '' # Dark-mode base background color (empty = theme default)
-layers: []
+# layers: []
+layers:
+  - type: image
+    src: /data/background/image.webp
+    opacity: 80
+    displayMode: both
+  - type: html
+    htmlType: texture
+    texture: dots
+    opacity: 50
+    displayMode: light
+    params:
+      color1: '#00000020'
+      density: 40
+  - type: html
+    htmlType: fx
+    preset: aurora
+    opacity: 30
+    displayMode: both
+    params:
+      speed: 0.8

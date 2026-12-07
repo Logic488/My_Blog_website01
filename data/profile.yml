@@ -1,7 +1,7 @@
 profiles:
   site:
     kind: person
-    name: Chronicle
+    name: Logic
     avatar: ""
     bio: ""
     loc: ""

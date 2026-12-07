@@ -7,40 +7,77 @@ contentModel: 1
 # ── 主板基础（非插件）──
 
 homepage:
-  siteName: Chronicle
-  siteDescription: Chronicle — a local-first, git-backed Jamstack blog.
+  siteName: LOGIC
+  siteDescription: 欢迎来到Logic的个人空间.
   icpNumber: ""
   homepageMode: split
   cardFlowMaxWidth: 1200
-  cardColumns: []
+  # cardColumns: []
+  cardColumns:
+    - width: 250
+      cards:
+        - type: intro
+        - type: recent
+    - width: 150
+      cards:
+        - type: author
+        - type: taxonomy
+        - type: activity
+
   recentUpdates:
     aggregateDays: 7
     staleDays: 30
+    #底部链接
   footer:
-    links: []
+    # links: []
+    links:
+      - label: About
+        target: page
+        value: about
+      - label: Bilibili
+        target: external
+        value: https://space.bilibili.com/478363715?spm_id_from=333.1007.0.0
+      - label: TikTok
+        target: external
+        value: https://v.douyin.com/FuLAAiIGZYU/
+      - label: GitHub
+        target: external
+        value: https://github.com/Logic488
+        newTab: true
   singleColumnHomepage: false
   cardVisibility:
     author: true
     taxonomy: true
     activity: true
+#站点的视觉默认值
 appearance:
   theme: follow
-  accent: "#10b981"
-  font: sans
+  accent: "#10b981"   #链接、按钮和强调元素的颜色
+  font: sans  #正文字体：sans、serif 或 mono
   locale: follow
   defaultPerformanceMode: auto
+  # fontSources:
+  #   sans:
+  #     family: ""
+  #     url: ""
+  #   serif:
+  #     family: ""
+  #     url: ""
+  #   mono:
+  #     family: ""
+  #     url: ""
   fontSources:
     sans:
-      family: ""
-      url: ""
+      family: Inter
+      url: /assets/fonts/inter.woff2
     serif:
-      family: ""
-      url: ""
-    mono:
-      family: ""
-      url: ""
+      family: Source Serif
+      url: https://cdn.example.com/source-serif.woff2
   useAvatarAsIcon: false
   brandingIcons: {}
+  #覆盖亮色和暗色主题的页面底色。留空则使用主题默认值。background.yml中也有此设置
+  # baseColorLight: '#f8fafc'
+  # baseColorDark: '#0b1220'
 rss: true
 analytics:
   enabled: false
