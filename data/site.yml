@@ -26,7 +26,7 @@ homepage:
 
   recentUpdates:
     aggregateDays: 7
-    staleDays: 30
+    staleDays: 60
     #底部链接
   footer:
     links:
