@@ -122,6 +122,46 @@
       ],
       "aiGenerated": false,
       "type": "article"
+    },
+    {
+      "id": "game_passage5_TF",
+      "title": "Logic游戏评测 The Finals",
+      "date": "2026-12-08T14:10:54.482Z",
+      "updatedAt": "2026-12-08T14:13:45.117Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 9/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "game_passage6_ARCraiders",
+      "title": "Logic游戏评测 ARCRaiders",
+      "date": "2026-12-08T14:18:54.008Z",
+      "updatedAt": "2026-12-08T14:18:54.008Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 9/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
     }
   ]
 }
