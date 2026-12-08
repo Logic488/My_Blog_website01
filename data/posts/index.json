@@ -46,7 +46,7 @@
     {
       "id": "game_passage1_artornot",
       "title": "第九艺术？",
-      "date": "2026-1-15T13:09:51.787Z",
+      "date": "2026-01-15T13:09:51.787Z",
       "updatedAt": "2026-12-08T13:25:38.433Z",
       "tags": [
         "游戏"
@@ -65,12 +65,14 @@
     },
     {
       "id": "game_passage2_TLOU",
-      "title": "game_passage2_TLOU",
-      "date": "2026-12-08T13:27:39.467Z",
-      "tags": [],
+      "title": "[Logic游戏评测]最后生还者part1",
+      "date": "2026-12-08T13:13:31.782Z",
+      "tags": [
+        "游戏"
+      ],
       "featured": false,
-      "status": "draft",
-      "summary": "主观评分 10/10",
+      "status": "published",
+      "summary": "",
       "author": null,
       "type": "article"
     }

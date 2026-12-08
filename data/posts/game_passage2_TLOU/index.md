@@ -1,7 +1,7 @@
 ---
 title: [Logic游戏评测]最后生还者part1
 date: 2026-12-08T13:13:31.782Z
-updatedAt: 2026-12-08T13:21:39.914Z
+updatedAt: 2026-12-08T13:34:31.621Z
 tags: 游戏
 author: $site$
 aiGenerated: false
@@ -9,6 +9,7 @@ status: published
 font: sans
 lang: zh-CN
 ---
+
 <details>
 <summary>主观评分</summary>
 10/10
