@@ -1,4 +1,26 @@
 {
   "indexVersion": 2,
-  "posts": []
+  "posts": [
+    {
+      "id": "F1_passage1_2025wdc",
+      "title": "关于2025赛季WDC归属的个人看法",
+      "date": "2026-12-08T08:35:29.099Z",
+      "updatedAt": "2026-12-08T12:33:20.372Z",
+      "tags": [
+        "F1",
+        "体育"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "目前来到了阿布扎比收官战，诺里斯408分，维斯塔潘396分，皮亚斯特里392分。只要诺里斯拿到领奖台，就能拿到WDC，而其他两位车手虽然有数学上的可能，但条件也苛刻得多，光是让nor开着银河车在第四及以后完赛就不太可能了。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    }
+  ]
 }
