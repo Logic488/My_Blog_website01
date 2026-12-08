@@ -102,6 +102,26 @@
       ],
       "aiGenerated": false,
       "type": "article"
+    },
+    {
+      "id": "game_passage4_GT7",
+      "title": "Logic游戏评测 跑车浪漫旅7",
+      "date": "2026-12-08T14:02:29.245Z",
+      "updatedAt": "2026-12-08T14:05:08.840Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 10/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
     }
   ]
 }
