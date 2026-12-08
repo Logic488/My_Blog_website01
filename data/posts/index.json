@@ -42,6 +42,37 @@
       ],
       "aiGenerated": false,
       "type": "article"
+    },
+    {
+      "id": "game_passage1_artornot",
+      "title": "第九艺术？",
+      "date": "2026-1-15T13:09:51.787Z",
+      "updatedAt": "2026-12-08T13:09:51.787Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "game_passage2_TLOU",
+      "title": "game_passage2_TLOU",
+      "date": "2026-12-08T13:25:24.475Z",
+      "tags": [],
+      "featured": false,
+      "status": "draft",
+      "summary": "主观评分 10/10",
+      "author": null,
+      "type": "article"
     }
   ]
 }
