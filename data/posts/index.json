@@ -47,14 +47,14 @@
       "id": "game_passage1_artornot",
       "title": "第九艺术？",
       "date": "2026-1-15T13:09:51.787Z",
-      "updatedAt": "2026-12-08T13:09:51.787Z",
+      "updatedAt": "2026-12-08T13:25:38.433Z",
       "tags": [
         "游戏"
       ],
       "featured": false,
       "lang": "zh-CN",
       "status": "published",
-      "summary": "",
+      "summary": "1911年，意大利电影理论家乔托·卡努杜发表文章《第七艺术的诞生》，在此文中，电影这种新兴的数字媒介第一次被称为艺术。而在二十一世纪的今天，电子游戏也被称为继文学、音乐、舞蹈、雕塑、会话、建筑、戏剧、电影之后的“第九艺术”。",
       "font": "sans",
       "author": "$site$",
       "authors": [
@@ -66,7 +66,7 @@
     {
       "id": "game_passage2_TLOU",
       "title": "game_passage2_TLOU",
-      "date": "2026-12-08T13:25:24.475Z",
+      "date": "2026-12-08T13:27:39.467Z",
       "tags": [],
       "featured": false,
       "status": "draft",
