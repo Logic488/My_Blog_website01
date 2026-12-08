@@ -67,13 +67,40 @@
       "id": "game_passage2_TLOU",
       "title": "Logic游戏评测 最后生还者part1",
       "date": "2026-12-08T13:13:31.782Z",
+      "updatedAt": "2026-12-08T13:42:18.629Z",
       "tags": [
         "游戏"
       ],
       "featured": false,
+      "lang": "zh-CN",
       "status": "published",
-      "summary": "",
-      "author": null,
+      "summary": "主观评分 10/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "game_passage3_TLOU2",
+      "title": "Logic游戏评测 最后生还者part2",
+      "date": "2026-12-08T13:53:18.164Z",
+      "updatedAt": "2026-12-08T13:56:59.008Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "draft",
+      "summary": "主观评分 9/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
       "type": "article"
     }
   ]
