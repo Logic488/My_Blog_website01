@@ -1,7 +1,7 @@
 ---
 title: 关于2025赛季WDC归属的个人看法
 date: 2025-12-13T08:35:29.099Z
-updatedAt: 2026-12-08T12:58:17.148Z
+updatedAt: 2026-12-08T12:58:19.326Z
 tags: F1, 体育
 author: $site$
 aiGenerated: false
