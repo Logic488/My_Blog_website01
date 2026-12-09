@@ -1,0 +1,40 @@
+/* ── Critical CSS: Media pages ───────────────────────────────────
+   Inlined in <head> to lock poster geometry before the full stylesheet
+   loads (aspect-ratio + grid columns are the CLS-critical part).
+   Keep in sync with styles/media.css. */
+
+.media-container { max-width:1000px; margin:0 auto; padding:40px; box-sizing:border-box; }
+.media-browse { position:fixed; top:calc(var(--nav-h, 64px) + 44px); right:30px; z-index:40; padding-left:18px; border-left:1px solid var(--border-color); min-width:132px; }
+.media-browse__list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.media-browse__link { display:flex; align-items:baseline; justify-content:space-between; gap:24px; text-decoration:none; }
+@media (max-width:1100px) { .media-browse { display:none; } }
+.media-section { margin-top:36px; scroll-margin-top:calc(var(--nav-h, 64px) + 16px); }
+.media-section__head { display:flex; align-items:baseline; gap:0.6rem; margin-bottom:16px; }
+.media-section__title { margin:0; font-size:1.25rem; }
+.media-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:18px; }
+.media-shelf { display:flex; gap:18px; overflow-x:auto; padding-bottom:10px; }
+.media-shelf .media-card { flex:0 0 160px; }
+.media-more { flex:0 0 160px; display:flex; flex-direction:column; text-decoration:none; }
+.media-more__box { aspect-ratio:2/3; display:grid; place-items:center; border:1.5px dashed var(--border-color); border-bottom:none; border-radius:14px 14px 0 0; }
+.media-more__foot { display:flex; flex-direction:column; gap:4px; padding:10px 12px 12px; border:1.5px dashed var(--border-color); border-top:none; border-radius:0 0 14px 14px; text-align:center; }
+.media-lib-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 12px; }
+.media-lib-stats { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.media-lib-tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
+.media-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.media-card { display:flex; flex-direction:column; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; }
+.media-card__cover { position:relative; aspect-ratio:2/3; overflow:hidden; }
+.media-card__img { width:100%; height:100%; object-fit:cover; display:block; }
+.media-card__body { display:flex; flex-direction:column; gap:4px; padding:10px 12px 12px; }
+.media-card__title { margin:0; font-size:0.92rem; line-height:1.35; }
+.media-detail { display:grid; grid-template-columns:280px minmax(0,1fr); gap:32px; align-items:start; }
+.media-detail__cover { border-radius:16px; overflow:hidden; aspect-ratio:2/3; }
+.media-detail__img { width:100%; height:100%; object-fit:cover; display:block; }
+
+@media (max-width:768px) {
+  .media-container { padding:24px 18px; }
+  .media-grid { grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:12px; }
+  .media-shelf { gap:12px; }
+  .media-shelf .media-card, .media-more { flex-basis:132px; }
+  .media-detail { grid-template-columns:1fr; gap:20px; }
+  .media-detail__cover { max-width:260px; margin:0 auto; width:100%; }
+}

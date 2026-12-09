@@ -48,7 +48,7 @@
           </div>
         </div>
 
-        <div v-if="!isCompactList" class="card-source">
+        <div v-if="hasProfileSource" class="card-source">
           <div class="card-source__switch">            <button
               type="button"
               class="card-source__option"
@@ -100,8 +100,8 @@
 
         <p v-if="modalError" class="card-modal__error">{{ modalError }}</p>
 
-        <!-- Shared card fields -->
-        <div v-if="isCompactList" class="card-modal__fields">
+        <!-- Shared card fields (compact lists + plain card lists without a profile source) -->
+        <div v-if="isCompactList || !hasProfileSource" class="card-modal__fields">
           <SchemaField
             v-for="field in cardFields"
             :key="field.key"
@@ -163,6 +163,12 @@ const cardPropSchemas = computed(() => cardItemSchema.value.properties || {})
 const titleKey = computed(() => props.schema['x-card-title-key'] || 'name')
 const imageKey = computed(() => props.schema['x-card-image-key'] || 'avatar')
 const subtitleKey = computed(() => props.schema['x-card-subtitle-key'] || 'intro')
+
+/** Profile-source UI (existing profile vs custom identity) only applies to
+ *  schemas that declare a `profile` property (friends). Other card lists
+ *  (e.g. media entries) edit their own fields directly. */
+const hasProfileSource = computed(() =>
+  !isCompactList.value && 'profile' in cardPropSchemas.value)
 
 // ── Compact mode (items are plain strings — e.g. share channels) ──
 // Full CardListEditor functionality (drag/edit/remove/add) via the compact
@@ -289,9 +295,9 @@ const selectedProfile = computed(() => {
   return id ? profiles.value[id] || null : null
 })
 
-const sourceName = computed(() => selectedProfile.value?.name || draftCard.value?.name || '')
-const sourceAvatar = computed(() => selectedProfile.value?.avatar || draftCard.value?.avatar || '')
-const sourceBio = computed(() => selectedProfile.value?.bio || draftCard.value?.intro || '')
+const sourceName = computed(() => selectedProfile.value?.name || draftCard.value?.[titleKey.value] || draftCard.value?.name || '')
+const sourceAvatar = computed(() => selectedProfile.value?.avatar || draftCard.value?.[imageKey.value] || draftCard.value?.avatar || '')
+const sourceBio = computed(() => selectedProfile.value?.bio || draftCard.value?.[subtitleKey.value] || draftCard.value?.intro || '')
 
 function setSourceMode(mode: 'profile' | 'custom') {
   sourceMode.value = mode
@@ -414,10 +420,12 @@ function openCreate(typeValue?: string) {
   draftCard.value = isCompactList.value ? { value: '' } : makeCard()
   if (typeValue && !isCompactList.value) draftCard.value[typeField.value] = typeValue
   if (!isCompactList.value) {
-    sourceMode.value = profileOptions.value.length ? 'profile' : 'custom'
+    sourceMode.value = hasProfileSource.value && profileOptions.value.length ? 'profile' : 'custom'
     if (sourceMode.value === 'profile') draftCard.value.profile = ''
   }
-  modalTitle.value = t('settings.friendCardDialogTitleNew')
+  modalTitle.value = hasProfileSource.value || isCompactList.value
+    ? t('settings.friendCardDialogTitleNew')
+    : resolveLocale({ en: 'New entry', 'zh-CN': '新建条目' }, '')
   modalError.value = ''
   isModalOpen.value = true
 }
@@ -436,8 +444,10 @@ function openEdit(index: number) {
   if (!target) return
   editingIndex.value = index
   draftCard.value = { ...target }
-  sourceMode.value = target.profile ? 'profile' : 'custom'
-  modalTitle.value = t('settings.friendCardDialogTitleEdit')
+  sourceMode.value = hasProfileSource.value && target.profile ? 'profile' : 'custom'
+  modalTitle.value = hasProfileSource.value
+    ? t('settings.friendCardDialogTitleEdit')
+    : resolveLocale({ en: 'Edit entry', 'zh-CN': '编辑条目' }, '')
   modalError.value = ''
   isModalOpen.value = true
 }
@@ -461,7 +471,13 @@ function saveDraft() {
     return
   }
 
-  if (sourceMode.value === 'profile') {
+  if (!hasProfileSource.value) {
+    // Plain card list: the title field is the only required identity.
+    if (!String(draftCard.value[titleKey.value] || '').trim()) {
+      modalError.value = t('settings.friendCardNameRequired')
+      return
+    }
+  } else if (sourceMode.value === 'profile') {
     if (!draftCard.value.profile) {
       modalError.value = t('settings.friendCardProfileRequired')
       return

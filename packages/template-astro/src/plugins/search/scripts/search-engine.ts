@@ -562,14 +562,15 @@ export function initSearchExperience(config: SearchEngineConfig) {
     const entries = await loadSearchEntries();
     const kw = String(keyword || '').trim().toLowerCase();
 
-    // Collections arrive as their own documents in the full index; they carry a
-    // url and never take part in tag filtering (that is a post-only concept).
-    const isCollectionDoc = (doc) => doc.kind === 'collection' || doc.type === 'collection';
+    // Page documents (collections, media entries, …) arrive as their own
+    // documents in the full index; they carry an explicit url and never take
+    // part in tag filtering (that is a post-only concept).
+    const isPageDoc = (doc) => Boolean(doc.url);
     const collections = kw
-      ? entries.filter((doc) => isCollectionDoc(doc)
+      ? entries.filter((doc) => isPageDoc(doc)
           && (looseIncludes(doc.title, kw) || looseIncludes(doc.description, kw)))
       : [];
-    let posts = entries.filter((doc) => !isCollectionDoc(doc));
+    let posts = entries.filter((doc) => !isPageDoc(doc));
 
     if (kw) {
       posts = posts.filter((p) => {
@@ -609,7 +610,7 @@ export function initSearchExperience(config: SearchEngineConfig) {
       const seen = new Set(posts.map((p) => String(p.id)));
       for (const entry of entries) {
         const id = String(entry.id);
-        if (isCollectionDoc(entry) || seen.has(id)) continue;
+        if (isPageDoc(entry) || seen.has(id)) continue;
         const source = fromCollection.get(id);
         if (source) posts.push({ ...entry, fromCollection: source });
       }
@@ -683,12 +684,13 @@ export function initSearchExperience(config: SearchEngineConfig) {
         }
 
         const collectionHtml = collectionMatches.map((doc) => {
-          // A collection's deck is its content, not "evidence" for a hit, so it
-          // is always shown (highlighted when the query appears in it).
+          // A page document's description is its content, not "evidence" for a
+          // hit, so it is always shown (highlighted when the query appears).
           const descHtml = doc.description ? highlightMatches(doc.description, query) : "";
+          const kind = doc.kind || 'collection';
           return `
-            <article class="result-card result-card--collection mtl-surface interactive interactive--hl interactive--motion" data-kind="collection" data-href="${esc(doc.url)}">
-              <span class="result-icon">${typeBadges.collection?.icon || RESULT_ICONS.collection}</span>
+            <article class="result-card result-card--collection mtl-surface interactive interactive--hl interactive--motion" data-kind="${esc(kind)}" data-href="${esc(doc.url)}">
+              <span class="result-icon">${typeBadges[kind]?.icon || RESULT_ICONS[kind] || RESULT_ICONS.collection}</span>
               <div class="s__post-header">
                 <h3 class="card-post-title">${highlightMatches(doc.title, query)}</h3>
               </div>
@@ -863,8 +865,9 @@ export function initSearchExperience(config: SearchEngineConfig) {
     const postIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>';
 
     suggestionList.innerHTML = suggestions.map((s, i) => {
-      if (s.type === 'collection') {
-        return `<div class="suggestion-item suggestion-collection" data-index="${i}"><span class="suggestion-kind">${RESULT_ICONS.collection}</span><span>${esc(s.title)}</span></div>`;
+      if (s.type === 'page') {
+        const kindIcon = typeBadges[s.kind]?.icon || RESULT_ICONS[s.kind] || RESULT_ICONS.collection;
+        return `<div class="suggestion-item suggestion-collection" data-index="${i}"><span class="suggestion-kind">${kindIcon}</span><span>${esc(s.title)}</span></div>`;
       }
       if (s.type === 'tag') {
         const isF = s.name === 'featured' || s.name === '精选';
@@ -904,20 +907,20 @@ export function initSearchExperience(config: SearchEngineConfig) {
         .slice(0, 5)
         .map((tg) => ({ type: 'tag', name: tg.name, label: tagDisplayLabel(tg.name), count: tg.count }));
 
-      // Collections lead: a collection is a page, so it beats a filtered list
-      // of its own posts when the name matches. They live in the full index
-      // (never in posts/index.json), so only full-text sites get them here.
-      let collectionDocs = [];
+      // Page documents lead: a collection or media entry is a page, so it beats
+      // a filtered list of posts when the name matches. They live in the full
+      // index (never in posts/index.json), so only full-text sites get them.
+      let pageDocs = [];
       if (fullTextSearchEnabled) {
         try {
           const full = await loadFullIndex();
-          collectionDocs = full.filter((doc) => doc.kind === 'collection' || doc.type === 'collection');
+          pageDocs = full.filter((doc) => Boolean(doc.url));
         } catch { /* suggestions stay best-effort */ }
       }
-      const collectionSuggestions = collectionDocs
+      const collectionSuggestions = pageDocs
         .filter((doc) => looseIncludes(doc.title, kw) || looseIncludes(doc.description, kw))
         .slice(0, 3)
-        .map((doc) => ({ type: 'collection', id: doc.id, title: doc.title, href: doc.url }));
+        .map((doc) => ({ type: 'page', kind: doc.kind || 'collection', id: doc.id, title: doc.title, href: doc.url }));
 
       // Post suggestions match the localized title or the source title, so
       // typing "guide" on the Chinese site still finds "合集指南". The title
@@ -940,8 +943,9 @@ export function initSearchExperience(config: SearchEngineConfig) {
 
   function confirmSuggestion(item) {
     if (!item) return;
-    if (item.type === 'collection') {
-      // A collection is a page, not a filter — go straight there.
+    if (item.type === 'page') {
+      // A page document (collection / media entry) is a page, not a filter —
+      // go straight there.
       hideSuggestions();
       navigateTo(item.href);
       return;

@@ -11,7 +11,8 @@ import { rebuildPostIndex } from '../gen/src/builder/indexer.mjs';
 import { normalizePostIndex } from '../shared/src/postIndex.ts';
 import { assignCollectionSlugs } from '../shared/src/collections.ts';
 import { readFriendStoryTerms } from './src/plugins/friends/data.ts';
-import { loadMergedSiteConfig } from './src/utils/pluginConfigs.ts';
+import { readMediaSearchDocs, readMediaLibrarySearchDocs } from './src/plugins/media/data.ts';
+import { loadMergedSiteConfig, pluginEnabled } from './src/utils/pluginConfigs.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -1206,6 +1207,40 @@ export default defineConfig({
             }
           } catch (e) {
             console.warn('[chronicle-search] collections not indexed:', e);
+          }
+
+          // Media entries (影音插件) are page documents like collections: title +
+          // short review only, linking to /media/<slug>/. The full review stays
+          // indexed as its own post — never duplicated here. Disabled plugin →
+          // no documents, so search results disappear with the pages.
+          try {
+            if (pluginEnabled(DATA_DIR, 'media')) {
+              const langPrefix = locale === 'zh-CN' ? 'zh' : 'en';
+              for (const doc of readMediaSearchDocs(DATA_DIR, locale)) {
+                fullIndex.push({
+                  id: `media:${doc.slug}`,
+                  kind: 'media',
+                  type: 'media',
+                  url: `${BASE_PATH}${langPrefix}/media/${doc.slug}/`,
+                  title: doc.title,
+                  description: doc.description,
+                  date: '',
+                });
+              }
+              for (const doc of readMediaLibrarySearchDocs(DATA_DIR, locale)) {
+                fullIndex.push({
+                  id: `media-library:${doc.slug}`,
+                  kind: 'media',
+                  type: 'media',
+                  url: `${BASE_PATH}${langPrefix}/media/${doc.slug}/`,
+                  title: doc.title,
+                  description: doc.description,
+                  date: '',
+                });
+              }
+            }
+          } catch (e) {
+            console.warn('[chronicle-search] media entries not indexed:', e);
           }
 
           try {

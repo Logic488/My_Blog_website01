@@ -1,0 +1,190 @@
+---
+/**
+ * Media overview — /<locale>/media/
+ * Four poster sections (films / TV shows / games / books), each a horizontal
+ * shelf of the newest entries plus a "more" card into the category library.
+ * Cards show cover, title and rating; the whole card links to the detail page.
+ * Layout/interaction reuse the site's mtl-surface + interactive classes so the
+ * page inherits the theme.
+ */
+import stylesUrl from './styles/media.css?url';
+import mediaCritical from './styles/critical.css?raw';
+import Layout from '../../layouts/Layout.astro';
+import ChronicleImage from '../../components/ChronicleImage.astro';
+import { getTranslation, getLocale } from '../../utils/i18n';
+import { buildLocalizedPath } from '../../utils/routeLocale';
+import { loadSiteSettings } from '../../utils/siteSettings';
+import { getMediaItems, MEDIA_TYPES, mediaShelfCount, sortMediaItems } from './data';
+
+const locale = getLocale(Astro.locals);
+const t = (key: string) => getTranslation(locale, key);
+const settings = await loadSiteSettings();
+
+const items = getMediaItems(locale);
+const shelfCount = mediaShelfCount();
+const sections = MEDIA_TYPES.map((type) => {
+  const all = sortMediaItems(items.filter((item) => item.type === type), 'time');
+  return {
+    type,
+    label: t(`media.${type}`),
+    items: all,
+    shelf: all.slice(0, shelfCount),
+    libraryHref: buildLocalizedPath(locale, `/media/${type}`),
+  };
+});
+
+const metaDescription = locale === 'zh-CN'
+  ? '电影、电视剧、游戏与书的封面陈列、评分与简评。'
+  : 'Films, TV shows, games and books — covers, ratings and short reviews.';
+---
+
+<link rel="stylesheet" href={stylesUrl} />
+
+<Layout
+  title={t('media.title')}
+  settings={settings}
+  locale={locale}
+  meta={{ description: metaDescription }}
+>
+  <Fragment slot="head"><style is:inline set:html={mediaCritical} /></Fragment>
+  <nav class="media-browse" aria-label={t('media.browse')}>
+    <span class="media-browse__label">{t('media.browse')}</span>
+    <ul class="media-browse__list">
+      {sections.map((section) => (
+        <li>
+          <a class="media-browse__link" href={`#${section.type}`} data-section={section.type}>
+            <span class="media-browse__name">{section.label}</span>
+            <span class="media-browse__count">{section.items.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="media-container">
+    <h1 class="section-title">{t('media.title')}</h1>
+    <p class="media-intro">{t('media.intro')}</p>
+
+    {sections.map((section) => (
+      <section class="media-section" id={section.type}>
+        <div class="media-section__head">
+          <h2 class="media-section__title">{section.label}</h2>
+          {section.items.length > 0 && (
+            <span class="media-section__count">{t('media.count').replace('{count}', String(section.items.length))}</span>
+          )}
+          <a class="media-section__link" href={section.libraryHref}>{t('media.openLibrary')}</a>
+        </div>
+        {section.shelf.length ? (
+          <div class="media-shelf">
+            {section.shelf.map((item) => (
+              <a
+                class="media-card mtl-surface interactive interactive--hl interactive--motion"
+                href={buildLocalizedPath(locale, `/media/${item.slug}`)}
+                aria-label={item.title}
+              >
+                <div class="media-card__cover">
+                  {item.cover ? (
+                    <ChronicleImage
+                      src={item.cover}
+                      alt={item.title}
+                      class="media-card__img"
+                      width="300"
+                      height="450"
+                      sizes="160px"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="media-card__placeholder" aria-hidden="true">
+                      <span>{item.title.slice(0, 1)}</span>
+                    </div>
+                  )}
+                </div>
+                <div class="media-card__body">
+                  <h3 class="media-card__title">{item.title}</h3>
+                  {item.rating !== null && (
+                    <span class="media-card__rating">{item.rating.toFixed(1)}<small> / 10</small></span>
+                  )}
+                </div>
+              </a>
+            ))}
+            <a class="media-more" href={section.libraryHref} aria-label={t('media.more')}>
+              <span class="media-more__box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="media-more__foot">
+                <span class="media-more__label">{t('media.more')}</span>
+                <span class="media-more__count">{t('media.count').replace('{count}', String(section.items.length))}</span>
+              </span>
+            </a>
+          </div>
+        ) : (
+          <p class="media-empty">{t('media.empty')}</p>
+        )}
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  // ── BROWSE quick nav: smooth anchor jump + scroll-spy highlight ──
+  // The site scrolls inside .main-content (not window), so both the click
+  // handler and the spy listen on that container. Re-runs on soft navigation.
+  let controller: AbortController | null = null;
+
+  function initMediaBrowse() {
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const nav = document.querySelector('.media-browse');
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.media-browse__link'));
+    const sections = links
+      .map((link) => document.getElementById(link.dataset.section || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length) return;
+
+    const container =
+      (document.querySelector('.main-content') as HTMLElement | null) || window;
+
+    // Smooth jump (native anchor jump would land under the fixed nav header).
+    links.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.getElementById(link.dataset.section || '');
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${link.dataset.section}`);
+      }, { signal });
+    });
+
+    // Scroll spy: the last section whose top passed the highlight line wins.
+    // Fixed line just below the nav + anchor offset, independent of the
+    // theme's dynamic --nav-h, so a jumped-to section becomes active at once.
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = 160;
+      let activeId = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) activeId = section.id;
+      }
+      // Bottom of the scrollport: the last section wins even if it is short.
+      const scroller = document.querySelector('.main-content');
+      if (scroller && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4) {
+        activeId = sections[sections.length - 1].id;
+      }
+      links.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.section === activeId);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    container.addEventListener('scroll', onScroll, { passive: true, signal });
+    update();
+  }
+
+  initMediaBrowse();
+  document.addEventListener('astro:page-load', initMediaBrowse);
+</script>

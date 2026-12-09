@@ -1,0 +1,126 @@
+---
+/**
+ * Media detail — /<locale>/media/<slug>/
+ * Cover + rating + short review. When the item references a published post
+ * (reviewPostId), a button after the review links to the full review; drafts
+ * and deleted posts never produce a dead link.
+ */
+import stylesUrl from './styles/media.css?url';
+import mediaCritical from './styles/critical.css?raw';
+import Layout from '../../layouts/Layout.astro';
+import ChronicleImage from '../../components/ChronicleImage.astro';
+import { getTranslation, getLocale } from '../../utils/i18n';
+import { buildLocalizedPath } from '../../utils/routeLocale';
+import { loadSiteSettings } from '../../utils/siteSettings';
+import { getMediaItem, MEDIA_LIBRARY_SLUGS, type MediaType } from './data';
+import MediaLibrary from './MediaLibrary.astro';
+
+interface Props { slug: string; lang: string }
+const { slug } = Astro.props;
+const locale = getLocale(Astro.locals);
+const t = (key: string) => getTranslation(locale, key);
+const settings = await loadSiteSettings();
+
+// Reserved slugs (movie / game / book) render the category library instead.
+const libraryType: MediaType | null = (MEDIA_LIBRARY_SLUGS as readonly string[]).includes(String(slug))
+  ? (String(slug) as MediaType)
+  : null;
+
+const item = libraryType ? undefined : getMediaItem(String(slug), locale);
+const backHref = buildLocalizedPath(locale, '/media');
+const reviewParagraphs = (item?.review || '')
+  .split(/\n{2,}|\r\n{2,}/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+const reviewHref = item?.reviewPost
+  ? buildLocalizedPath(locale, `/post/${item.reviewPost.id}`)
+  : '';
+const reviewLabelKey = item ? `media.readReview.${item.type}` : 'media.readReview.game';
+const metaLine = [item?.year, item?.creator].filter(Boolean).join(' · ');
+---
+
+{libraryType ? (
+  <MediaLibrary type={libraryType} />
+) : (
+  <>
+<link rel="stylesheet" href={stylesUrl} />
+
+<Layout
+  title={item ? `${item.title} - ${t('media.title')}` : t('media.title')}
+  settings={settings}
+  locale={locale}
+  meta={{ description: item?.review?.slice(0, 160) || t('media.intro') }}
+>
+  <Fragment slot="head"><style is:inline set:html={mediaCritical} /></Fragment>
+  <div class="media-container">
+    <a class="media-back" href={backHref}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>{t('media.back')}</span>
+    </a>
+
+    {item ? (
+      <article class="media-detail">
+        <div class="media-detail__cover mtl-surface">
+          {item.cover ? (
+            <ChronicleImage
+              src={item.cover}
+              alt={item.title}
+              class="media-detail__img"
+              width="360"
+              height="540"
+              sizes="(max-width: 768px) 70vw, 300px"
+              loading="eager"
+              decoding="async"
+            />
+          ) : (
+            <div class="media-card__placeholder media-detail__placeholder" aria-hidden="true">
+              <span>{item.title.slice(0, 1)}</span>
+            </div>
+          )}
+        </div>
+
+        <div class="media-detail__info">
+          <div class="media-detail__meta">
+            <span class="media-type-badge">{t(`media.${item.type}`)}</span>
+            {metaLine && <span class="media-detail__sub">{metaLine}</span>}
+          </div>
+          <h1 class="media-detail__title">{item.title}</h1>
+          {item.rating !== null && (
+            <div class="media-detail__rating">
+              <strong>{item.rating.toFixed(1)}</strong><span> / 10</span>
+            </div>
+          )}
+          {item.tags.length > 0 && (
+            <div class="media-tags" aria-label={t('media.tags')}>
+              {item.tags.map((tag) => (
+                <a
+                  class="media-tag"
+                  href={`${buildLocalizedPath(locale, `/media/${item.type}`)}?tag=${encodeURIComponent(tag)}`}
+                >{tag}</a>
+              ))}
+            </div>
+          )}
+
+          <div class="media-detail__review mtl-surface">
+            <h2 class="media-detail__review-title">{t('media.reviewTitle')}</h2>
+            {reviewParagraphs.length ? (
+              reviewParagraphs.map((p) => <p class="media-detail__paragraph">{p}</p>)
+            ) : (
+              <p class="media-detail__paragraph media-detail__paragraph--empty">{t('media.noReview')}</p>
+            )}
+            {reviewHref && (
+              <a class="media-review-btn interactive interactive--hl" href={reviewHref}>
+                <span>{t(reviewLabelKey)}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ) : (
+      <p class="media-empty">{t('media.empty')}</p>
+    )}
+  </div>
+</Layout>
+  </>
+)}

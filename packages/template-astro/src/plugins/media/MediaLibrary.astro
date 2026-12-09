@@ -1,0 +1,314 @@
+---
+/**
+ * Media library — /<locale>/media/movie|game|book/
+ * The full shelf for one category: sort (date / rating), title search and
+ * rating-band stats on top, a Steam-library style poster grid below.
+ * The initial grid is server-rendered (works without JS); a small native-JS
+ * island re-renders it on sort/search using the JSON payload embedded below.
+ * Cards link to the same detail page as the overview shelf.
+ */
+import stylesUrl from './styles/media.css?url';
+import mediaCritical from './styles/critical.css?raw';
+import Layout from '../../layouts/Layout.astro';
+import { getTranslation, getLocale } from '../../utils/i18n';
+import { buildLocalizedPath } from '../../utils/routeLocale';
+import { withBase } from '../../utils/basePath';
+import { loadSiteSettings } from '../../utils/siteSettings';
+import { getMediaItems, sortMediaItems, type MediaType } from './data';
+
+interface Props { type: MediaType }
+const { type } = Astro.props;
+const locale = getLocale(Astro.locals);
+const t = (key: string) => getTranslation(locale, key);
+const settings = await loadSiteSettings();
+
+const items = sortMediaItems(
+  getMediaItems(locale).filter((item) => item.type === type),
+  'time',
+);
+
+// Rating bands (whole-library stats; they do not follow the search filter).
+const bands = [
+  { label: '9.0–10', test: (r: number) => r >= 9 },
+  { label: '8.0–8.9', test: (r: number) => r >= 8 && r < 9 },
+  { label: '7.0–7.9', test: (r: number) => r >= 7 && r < 8 },
+  { label: '6.0–6.9', test: (r: number) => r >= 6 && r < 7 },
+  { label: '<6.0', test: (r: number) => r < 6 },
+].map((band) => ({
+  label: band.label,
+  count: items.filter((item) => item.rating !== null && band.test(item.rating)).length,
+}));
+const unratedCount = items.filter((item) => item.rating === null).length;
+
+// Tag filter chips: union of the category's tags, most used first.
+const tagCounts = new Map<string, number>();
+for (const item of items) {
+  for (const tag of item.tags) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+}
+const tagStats = [...tagCounts.entries()]
+  .map(([tag, count]) => ({ tag, count }))
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh'));
+
+const title = t(`media.libraryTitle.${type}`);
+const backHref = `${buildLocalizedPath(locale, '/media')}#${type}`;
+const resultsText = (count: number) => t('media.library.results').replace('{count}', String(count));
+
+// Client payload: covers already carry the deploy base path; hrefs are rebuilt
+// client-side as base + lang prefix + /media/<slug>/.
+const payload = {
+  base: withBase('/'),
+  lang: locale === 'zh-CN' ? 'zh' : 'en',
+  strings: {
+    results: t('media.library.results'),
+  },
+  items: items.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    rating: item.rating,
+    date: item.date,
+    tags: item.tags,
+    cover: item.cover ? withBase(item.cover) : '',
+  })),
+};
+const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<link rel="stylesheet" href={stylesUrl} />
+
+<Layout
+  title={`${title} - ${t('media.title')}`}
+  settings={settings}
+  locale={locale}
+  meta={{ description: `${title} · ${resultsText(items.length)}` }}
+>
+  <Fragment slot="head"><style is:inline set:html={mediaCritical} /></Fragment>
+  <div class="media-container">
+    <a class="media-back" href={backHref}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>{t('media.library.back')}</span>
+    </a>
+    <h1 class="section-title">{title}</h1>
+
+    <div class="media-lib-toolbar">
+      <button type="button" class="media-lib-sort is-active" data-sort="time" aria-pressed="true">{t('media.library.sortTime')}</button>
+      <button type="button" class="media-lib-sort" data-sort="rating" aria-pressed="false">{t('media.library.sortRating')}</button>
+      <input
+        class="media-lib-search"
+        id="media-lib-search"
+        type="search"
+        placeholder={t('media.library.search')}
+        aria-label={t('media.library.search')}
+      />
+    </div>
+
+    <div class="media-lib-stats">
+      <span class="media-lib-stat media-lib-stat--total">{t('media.library.total').replace('{count}', String(items.length))}</span>
+      {bands.map((band) => (
+        <span class="media-lib-stat">{band.label} · {band.count}</span>
+      ))}
+      {unratedCount > 0 && (
+        <span class="media-lib-stat">{t('media.library.unrated')} · {unratedCount}</span>
+      )}
+    </div>
+
+    {tagStats.length > 0 && (
+      <div class="media-lib-tags" id="media-lib-tags" aria-label={t('media.library.filterTags')}>
+        <span class="media-lib-tags__label">{t('media.library.filterTags')}</span>
+        {tagStats.map((entry) => (
+          <button type="button" class="media-lib-tag" data-tag={entry.tag} aria-pressed="false">{entry.tag} · {entry.count}</button>
+        ))}
+      </div>
+    )}
+
+    <p class="media-lib-results" id="media-lib-results">{resultsText(items.length)}</p>
+
+    <div class="media-grid" id="media-lib-grid">
+      {items.map((item) => (
+        <a
+          class="media-card mtl-surface interactive interactive--hl interactive--motion"
+          href={buildLocalizedPath(locale, `/media/${item.slug}`)}
+          aria-label={item.title}
+        >
+          <div class="media-card__cover">
+            {item.cover ? (
+              <img
+                class="media-card__img"
+                src={withBase(item.cover)}
+                alt={item.title}
+                width="300"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div class="media-card__placeholder" aria-hidden="true">
+                <span>{item.title.slice(0, 1)}</span>
+              </div>
+            )}
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">{item.title}</h3>
+            {item.rating !== null && (
+              <span class="media-card__rating">{item.rating.toFixed(1)}<small> / 10</small></span>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="media-empty" id="media-lib-empty" hidden>{t('media.library.noResults')}</p>
+  </div>
+  <script type="application/json" id="media-library-data" set:html={payloadJson} />
+</Layout>
+
+<script>
+  // ── Library island: sort + title search over the embedded payload ──
+  // Stats stay whole-library; the results line reports the filtered count.
+  let controller: AbortController | null = null;
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function initMediaLibrary() {
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const dataEl = document.getElementById('media-library-data');
+    const grid = document.getElementById('media-lib-grid');
+    const emptyEl = document.getElementById('media-lib-empty');
+    const resultsEl = document.getElementById('media-lib-results');
+    const searchEl = document.getElementById('media-lib-search') as HTMLInputElement | null;
+    if (!dataEl || !grid || !emptyEl || !resultsEl || !searchEl) return;
+
+    let payload: {
+      base: string;
+      lang: string;
+      strings: { results: string };
+      items: Array<{ slug: string; title: string; rating: number | null; date: string; tags: string[]; cover: string }>;
+    };
+    try {
+      payload = JSON.parse(dataEl.textContent || '{}');
+    } catch {
+      return; // server-rendered grid stays usable
+    }
+    if (!Array.isArray(payload.items)) return;
+
+    const sortButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.media-lib-sort'));
+    const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.media-lib-tag'));
+    const knownTags = new Set(tagButtons.map((btn) => btn.dataset.tag || ''));
+    const urlTag = new URLSearchParams(location.search).get('tag') || '';
+    const state: { sort: 'time' | 'rating'; q: string; tag: string } = {
+      sort: 'time',
+      q: '',
+      tag: knownTags.has(urlTag) ? urlTag : '',
+    };
+
+    const syncTagButtons = () => {
+      tagButtons.forEach((btn) => {
+        const active = btn.dataset.tag === state.tag;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    const syncTagUrl = () => {
+      const query = state.tag ? `?tag=${encodeURIComponent(state.tag)}` : '';
+      history.replaceState(null, '', `${location.pathname}${query}`);
+    };
+
+    const sorted = () => {
+      const list = payload.items.map((item, index) => ({ item, index }));
+      list.sort((a, b) => {
+        if (state.sort === 'rating') {
+          const ra = a.item.rating;
+          const rb = b.item.rating;
+          if (ra === null && rb === null) return a.index - b.index;
+          if (ra === null) return 1;
+          if (rb === null) return -1;
+          if (ra !== rb) return rb - ra;
+          return a.index - b.index;
+        }
+        const da = a.item.date;
+        const db = b.item.date;
+        if (!da && !db) return a.index - b.index;
+        if (!da) return 1;
+        if (!db) return -1;
+        if (da !== db) return da < db ? 1 : -1;
+        return a.index - b.index;
+      });
+      return list.map((entry) => entry.item);
+    };
+
+    const cardHtml = (item: { slug: string; title: string; rating: number | null; cover: string }) => {
+      const href = `${payload.base}${payload.lang}/media/${encodeURIComponent(item.slug)}/`;
+      const cover = item.cover
+        ? `<img class="media-card__img" src="${escapeHtml(item.cover)}" alt="${escapeHtml(item.title)}" width="300" height="450" loading="lazy" decoding="async" />`
+        : `<div class="media-card__placeholder" aria-hidden="true"><span>${escapeHtml(item.title.slice(0, 1))}</span></div>`;
+      const rating = item.rating !== null
+        ? `<span class="media-card__rating">${item.rating.toFixed(1)}<small> / 10</small></span>`
+        : '';
+      return `<a class="media-card mtl-surface interactive interactive--hl interactive--motion" href="${escapeHtml(href)}" aria-label="${escapeHtml(item.title)}">`
+        + `<div class="media-card__cover">${cover}</div>`
+        + `<div class="media-card__body"><h3 class="media-card__title">${escapeHtml(item.title)}</h3>${rating}</div></a>`;
+    };
+
+    const render = () => {
+      const q = state.q.trim().toLowerCase();
+      const filtered = sorted().filter((item) =>
+        (!state.tag || (item.tags || []).includes(state.tag))
+        && (!q || item.title.toLowerCase().includes(q)));
+      grid.innerHTML = filtered.map(cardHtml).join('');
+      emptyEl.hidden = filtered.length > 0;
+      resultsEl.textContent = payload.strings.results.replace('{count}', String(filtered.length));
+    };
+
+    tagButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag || '';
+        state.tag = state.tag === tag ? '' : tag;
+        syncTagButtons();
+        syncTagUrl();
+        render();
+      }, { signal });
+    });
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.sort === 'rating' ? 'rating' : 'time';
+        if (state.sort === mode) return;
+        state.sort = mode;
+        sortButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        render();
+      }, { signal });
+    });
+
+    let debounce = 0;
+    searchEl.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => {
+        state.q = searchEl.value;
+        render();
+      }, 120);
+    }, { signal });
+
+    // Keep controls in sync when returning via soft navigation.
+    state.sort = sortButtons.find((btn) => btn.classList.contains('is-active'))?.dataset.sort === 'rating' ? 'rating' : 'time';
+    state.q = searchEl.value;
+    const returnTag = new URLSearchParams(location.search).get('tag') || '';
+    if (knownTags.has(returnTag)) state.tag = returnTag;
+    syncTagButtons();
+    render();
+  }
+
+  initMediaLibrary();
+  document.addEventListener('astro:page-load', initMediaLibrary);
+</script>

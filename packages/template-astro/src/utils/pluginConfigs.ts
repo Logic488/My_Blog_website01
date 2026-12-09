@@ -32,6 +32,7 @@ export const PLUGIN_STORAGE: Record<string, PluginStorageDef> = {
   'ai-enhance': { siteKey: 'ai-enhance' },
   friends: { siteKey: 'friends', contentKey: 'cards' },
   collections: { siteKey: 'collections', contentKey: 'collections' },
+  media: { siteKey: 'media', contentKey: 'items' },
 }
 
 export const PLUGIN_KEYS = Object.keys(PLUGIN_STORAGE)

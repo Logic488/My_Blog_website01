@@ -19,6 +19,7 @@ import postPage from '../../../template-astro/schemas/post-page.schema.json'
 import pages from '../../../template-astro/schemas/pages.schema.json'
 import collections from '../../../template-astro/src/plugins/collections/schema.json'
 import friends from '../../../template-astro/src/plugins/friends/schema.json'
+import media from '../../../template-astro/src/plugins/media/schema.json'
 import search from '../../../template-astro/src/plugins/search/schema.json'
 import comments from '../../../template-astro/src/plugins/comments/schema.json'
 import slideshow from '../../../template-astro/src/plugins/slides/schema.json'
@@ -36,6 +37,7 @@ export const schemaStore = reactive<Record<string, any>>({
   'chronicle:pages': pages,
   'chronicle:collections': collections,
   'chronicle:friends': friends,
+  'chronicle:media': media,
   'chronicle:search': search,
   'chronicle:comments': comments,
   'chronicle:slideshow': slideshow,

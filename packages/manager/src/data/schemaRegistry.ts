@@ -10,6 +10,7 @@
 import { collectionsMeta } from '../../../template-astro/src/plugins/collections/meta'
 import { magazineMeta } from '../../../template-astro/src/plugins/magazine/meta'
 import { friendsMeta } from '../../../template-astro/src/plugins/friends/meta'
+import { mediaMeta } from '../../../template-astro/src/plugins/media/meta'
 import { commentsMeta } from '../../../template-astro/src/plugins/comments/meta'
 import { slidesMeta } from '../../../template-astro/src/plugins/slides/meta'
 import { searchMeta } from '../../../template-astro/src/plugins/search/meta'
@@ -17,6 +18,7 @@ import { readingExperienceMeta } from '../../../template-astro/src/plugins/readi
 import { aiEnhanceMeta } from '../../../template-astro/src/plugins/ai-enhance/meta'
 import '../plugins/collections'
 import '../plugins/cardFlow'
+import '../plugins/media'
 
 export interface SchemaMapping {
   /** JSON Schema $id，如 "chronicle:template-settings" */
@@ -148,6 +150,15 @@ const settings: Record<string, SchemaMapping> = {
     filePath: friendsMeta.filePath,
     format: friendsMeta.format,
   },
+  [mediaMeta.schemaId]: {
+    schemaId: mediaMeta.schemaId,
+    filePath: mediaMeta.filePath,
+    format: mediaMeta.format,
+    // getMapping 先查 settings：contentFile/contentKeys 必须在此声明，
+    // 否则 plugins 映射里的完整注册被遮蔽，content.yml 不会加载（卡片列表为空）。
+    contentFile: 'data/plugins/media/content.yml',
+    contentKeys: ['items'],
+  },
   'chronicle:post-page': {
     schemaId: 'chronicle:post-page',
     filePath: 'data/site.yml',
@@ -162,6 +173,7 @@ const contentTypes: Record<string, ContentTypeMapping> = {
   profile: { dir: 'data', idFrom: 'filename', file: 'profile.yml', format: 'yaml' },
   [collectionsMeta.key]: collectionsMeta.contentType,
   [friendsMeta.key]: friendsMeta.contentType,
+  [mediaMeta.key]: mediaMeta.contentType,
 }
 
 // 插件配置位置：插件 settingsSchema 声明的逻辑段 → schema + 落点。
@@ -192,6 +204,20 @@ const plugins: Record<string, PluginMapping> = {
     contentEditor: friendsMeta.contentEditor,
     contentFile: 'data/plugins/friends/content.yml',
     contentKeys: ['cards'],
+  },
+  media: {
+    key: mediaMeta.key,
+    schemaId: mediaMeta.schemaId,
+    filePath: mediaMeta.filePath,
+    format: mediaMeta.format,
+    name: mediaMeta.name,
+    description: mediaMeta.description,
+    featureFlag: mediaMeta.featureFlag,
+    builtin: mediaMeta.builtin,
+    storage: mediaMeta.storage,
+    contentEditor: mediaMeta.contentEditor,
+    contentFile: 'data/plugins/media/content.yml',
+    contentKeys: ['items'],
   },
   comments: {
     key: commentsMeta.key,
