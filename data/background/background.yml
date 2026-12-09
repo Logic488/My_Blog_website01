@@ -20,7 +20,7 @@ layers:
     opacity: 84
     displayMode: both
   - type: html
-    htmlType: fx
+    htmlType: custom
     preset: mesh
     texture: none
     params:
@@ -33,84 +33,6 @@ layers:
       overlayOpacity: 0
       overlayBlur: 0
     opacity: 100
-    html: |-
-      <div class="neon-wrap">
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <filter id="neon-halo" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="30"/>
-            </filter>
-            <filter id="neon-glow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="10"/>
-            </filter>
-          </defs>
-
-          <g fill="none" stroke-linecap="round">
-            <!-- 青蓝：上半段直，下半段圆弧 -->
-            <g class="beam b-cyan">
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#8ddcff" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="44"/>
-            </g>
-
-            <!-- 奶油黄 -->
-            <g class="beam b-cream">
-              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 88 -300 L 1260 1200" stroke="#ffdfb4" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="44"/>
-            </g>
-
-            <!-- 绿 -->
-            <g class="beam b-green">
-              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 180 -300 L 1352 1200" stroke="#5ce8a2" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="44"/>
-            </g>
-
-            <!-- 红 -->
-            <g class="beam b-red">
-              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 272 -300 L 1444 1200" stroke="#ff5c4c" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="44"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <style>
-      .neon-wrap{
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 0;
-        transform: scale(1.06);
-        background: radial-gradient(115% 85% at 72% 40%,
-                    #0d0f14 0%, #07080c 55%, #030304 100%);
-      }
-      .neon-wrap svg{ display: block; width: 100%; height: 100%; }
-
-      .b-cyan{ --o: .95; --t: 9s; }
-      .b-cream{ --o: .92; --t: 8s; }
-      .b-green{ --o: .90; --t: 8.5s; }
-      .b-red  { --o: .90; --t: 7.5s; }
-
-      .beam{
-        opacity: var(--o, .9);
-        animation: neonBreathe var(--t, 8s) ease-in-out infinite alternate;
-      }
-      @keyframes neonBreathe{
-        from{ opacity: var(--o, .9); }
-        to  { opacity: calc(var(--o, .9) * .82); }
-      }
-
-      /* ===== 亮色主题：白底 ===== */
-      html[data-theme="light"] .neon-wrap{
-        background: #ffffff;
-      }
-      /* 可选：白底上想把光带压淡一些，去掉下面这行的注释
-      html[data-theme="light"] .neon-wrap svg{ opacity: .6; }
-      */
-      </style>
-    displayMode: both
     scan: true
+    html: ""
+    displayMode: both
