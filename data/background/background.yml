@@ -19,14 +19,49 @@ layers:
     opacity: 100
     html: |-
       <div class="neon-wrap">
-        <i class="neon-beam b-cyan"></i>
-        <i class="neon-beam b-cream"></i>
-        <i class="neon-beam b-green"></i>
-        <i class="neon-beam b-red"></i>
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="neon-halo" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="30"/>
+            </filter>
+            <filter id="neon-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="10"/>
+            </filter>
+          </defs>
+
+          <g fill="none" stroke-linecap="round">
+            <!-- 青蓝：上半段直，下半段圆弧 -->
+            <g class="beam b-cyan">
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#8ddcff" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="52"/>
+            </g>
+
+            <!-- 奶油黄 -->
+            <g class="beam b-cream">
+              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 88 -300 L 1260 1200" stroke="#ffdfb4" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="52"/>
+            </g>
+
+            <!-- 绿 -->
+            <g class="beam b-green">
+              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 180 -300 L 1352 1200" stroke="#5ce8a2" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="52"/>
+            </g>
+
+            <!-- 红 -->
+            <g class="beam b-red">
+              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 272 -300 L 1444 1200" stroke="#ff5c4c" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="52"/>
+            </g>
+          </g>
+        </svg>
       </div>
 
       <style>
-      /* ===== 容器 ===== */
       .neon-wrap{
         position: fixed;
         inset: 0;
@@ -37,69 +72,20 @@ layers:
         background: radial-gradient(115% 85% at 72% 40%,
                     #0d0f14 0%, #07080c 55%, #030304 100%); /* 主页已有底色可删 */
       }
+      .neon-wrap svg{ display: block; width: 100%; height: 100%; }
 
-      /* ===== 四束光通用：宽度、角度、长度一致，方向左上→右下 ===== */
-      .neon-beam{
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 1.8vmax;
-        height: 320vmax;
-        margin-top: -160vmax;
-        margin-left: -.9vmax;
-        border-radius: 999px;
-        background: var(--c);
+      .b-cyan{ --o: .95; --t: 9s; }
+      .b-cream{ --o: .92; --t: 8s; }
+      .b-green{ --o: .90; --t: 8.5s; }
+      .b-red  { --o: .90; --t: 7.5s; }
+
+      .beam{
         opacity: var(--o, .9);
-        box-shadow:
-          0 0 .5vmax .05vmax var(--h1),
-          0 0 2.4vmax .6vmax var(--h2),
-          0 0 8vmax 1.2vmax var(--h3);
-        transform: translateX(var(--x)) rotate(-38deg);
         animation: neonBreathe var(--t, 8s) ease-in-out infinite alternate;
       }
-
-      /* 青蓝（最左） */
-      .b-cyan{
-        --x: -4.8vmax; --c: #86d8ff; --o: .95; --t: 9s;
-        --h1: rgba(150, 225, 255, .85);
-        --h2: rgba(80, 185, 255, .55);
-        --h3: rgba(40, 130, 255, .28);
-      }
-
-      /* 奶油黄 */
-      .b-cream{
-        --x: -1.6vmax; --c: #ffd79a; --o: .92; --t: 8s;
-        --h1: rgba(255, 230, 180, .85);
-        --h2: rgba(255, 190, 110, .50);
-        --h3: rgba(255, 150, 40, .26);
-      }
-
-      /* 绿 */
-      .b-green{
-        --x: 1.6vmax; --c: #4ddc94; --o: .90; --t: 8.5s;
-        --h1: rgba(120, 250, 175, .82);
-        --h2: rgba(40, 210, 125, .50);
-        --h3: rgba(20, 160, 90, .26);
-      }
-
-      /* 红（最右） */
-      .b-red{
-        --x: 4.8vmax; --c: #ff4a3b; --o: .90; --t: 7.5s;
-        --h1: rgba(255, 110, 90, .85);
-        --h2: rgba(255, 45, 35, .52);
-        --h3: rgba(220, 20, 10, .28);
-      }
-
-      /* ===== 明暗呼吸，不动位置和角度 ===== */
       @keyframes neonBreathe{
-        0%{
-          opacity: var(--o, .9);
-          filter: brightness(.95);
-        }
-        100%{
-          opacity: calc(var(--o, .9) * .82);
-          filter: brightness(1.25);
-        }
+        from{ opacity: var(--o, .9); }
+        to  { opacity: calc(var(--o, .9) * .82); }
       }
       </style>
     displayMode: both
