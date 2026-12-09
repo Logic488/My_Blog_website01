@@ -4,8 +4,8 @@ posX: 50
 posY: 50
 size: 100
 blur: 0
-baseColorLight: '' # Light-mode base background color (empty = theme default)
-baseColorDark: '' # Dark-mode base background color (empty = theme default)
+baseColorLight: '#ffffff' # Light-mode base background color (empty = theme default)
+baseColorDark: '#000000' # Dark-mode base background color (empty = theme default)
 # layers: []
 layers:
   - type: html
@@ -86,6 +86,14 @@ layers:
       @keyframes neonBreathe{
         from{ opacity: var(--o, .9); }
         to  { opacity: calc(var(--o, .9) * .82); }
+      }
+      /* ===== 按主题切换底色 ===== */
+      html[data-theme="light"] .neon-wrap{
+        background: #ffffff;          /* 亮色：纯白底 */
+      }
+      html[data-theme="light"] .neon-wrap svg{
+        opacity: .45;                 /* 白底上光带太亮会发灰，压到 45% */
+        filter: saturate(.9);
       }
       </style>
     displayMode: both
