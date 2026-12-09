@@ -81,7 +81,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     },
     {
       "id": "game_passage3_TLOU2",
@@ -101,7 +109,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     },
     {
       "id": "game_passage4_GT7",
@@ -121,7 +137,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     },
     {
       "id": "game_passage5_TF",
@@ -141,7 +165,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     },
     {
       "id": "game_passage6_ARCraiders",
@@ -161,7 +193,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     }
   ]
 }
