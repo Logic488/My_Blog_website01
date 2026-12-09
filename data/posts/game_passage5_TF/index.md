@@ -1,6 +1,6 @@
 ---
 title: Logic游戏评测 The Finals
-date: 2026-12-08T14:10:54.482Z
+date: 2026-03-27T14:10:54.482Z
 updatedAt: 2026-12-08T14:13:45.117Z
 tags: 游戏
 author: $site$

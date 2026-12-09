@@ -66,7 +66,7 @@
     {
       "id": "game_passage2_TLOU",
       "title": "Logic游戏评测 最后生还者part1",
-      "date": "2026-12-08T13:13:31.782Z",
+      "date": "2026-01-30T13:13:31.782Z",
       "updatedAt": "2026-12-08T13:42:18.629Z",
       "tags": [
         "游戏"
@@ -94,7 +94,7 @@
     {
       "id": "game_passage3_TLOU2",
       "title": "Logic游戏评测 最后生还者part2",
-      "date": "2026-12-08T13:53:18.164Z",
+      "date": "2026-02-02T13:53:18.164Z",
       "updatedAt": "2026-12-08T13:56:59.008Z",
       "tags": [
         "游戏"
@@ -122,7 +122,7 @@
     {
       "id": "game_passage4_GT7",
       "title": "Logic游戏评测 跑车浪漫旅7",
-      "date": "2026-12-08T14:02:29.245Z",
+      "date": "2026-02-24T14:02:29.245Z",
       "updatedAt": "2026-12-08T14:05:08.840Z",
       "tags": [
         "游戏"
@@ -150,7 +150,7 @@
     {
       "id": "game_passage5_TF",
       "title": "Logic游戏评测 The Finals",
-      "date": "2026-12-08T14:10:54.482Z",
+      "date": "2026-03-27T14:10:54.482Z",
       "updatedAt": "2026-12-08T14:13:45.117Z",
       "tags": [
         "游戏"
@@ -178,7 +178,7 @@
     {
       "id": "game_passage6_ARCraiders",
       "title": "Logic游戏评测 ARCRaiders",
-      "date": "2026-12-08T14:18:54.008Z",
+      "date": "2026-07-05T14:18:54.008Z",
       "updatedAt": "2026-12-08T14:18:54.008Z",
       "tags": [
         "游戏"
@@ -202,6 +202,46 @@
           }
         ]
       }
+    },
+    {
+      "id": "game_passage7_007",
+      "title": "Logic游戏评测 007：初露锋芒",
+      "date": "2026-07-05T03:11:51.885Z",
+      "updatedAt": "2026-12-09T03:11:51.885Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 9/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "game_passage8_bladezero",
+      "title": "Logic游戏评测 影之刃零",
+      "date": "2026-11-16T03:27:47.824Z",
+      "updatedAt": "2026-12-09T03:27:47.824Z",
+      "tags": [
+        "游戏"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 10/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
     }
   ]
 }
