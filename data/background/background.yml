@@ -9,17 +9,6 @@ baseColorDark: '' # Dark-mode base background color (empty = theme default)
 # layers: []
 layers:
   - type: html
-    htmlType: fx
-    preset: aurora
-    texture: none
-    params:
-      speed: 1.5
-      overlayColor: ""
-      overlayOpacity: 0
-      overlayBlur: 0
-    opacity: 84
-    displayMode: both
-  - type: html
     htmlType: custom
     preset: mesh
     texture: none
@@ -28,7 +17,6 @@ layers:
       density: 40
       scale: 105
     opacity: 100
-    displayMode: both
     html: |-
       <div class="neon-wrap">
         <i class="neon-beam b-cyan"></i>
@@ -114,3 +102,15 @@ layers:
         }
       }
       </style>
+    displayMode: both
+  - type: html
+    htmlType: fx
+    preset: aurora
+    texture: none
+    params:
+      speed: 1.5
+      overlayColor: ""
+      overlayOpacity: 0
+      overlayBlur: 0
+    opacity: 84
+    displayMode: both
