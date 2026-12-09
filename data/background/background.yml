@@ -3,7 +3,7 @@ mode: cover
 posX: 50
 posY: 50
 size: 100
-blur: 0
+blur: 3
 baseColorLight: '#ffffff' # Light-mode base background color (empty = theme default)
 baseColorDark: '#000000' # Dark-mode base background color (empty = theme default)
 # layers: []
@@ -16,7 +16,7 @@ layers:
       color1: "#00000020"
       density: 40
       scale: 105
-    opacity: 100
+    opacity: 98
     html: |-
       <div class="neon-wrap">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -32,30 +32,30 @@ layers:
           <g fill="none" stroke-linecap="round">
             <!-- 青蓝：上半段直，下半段圆弧 -->
             <g class="beam b-cyan">
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#8ddcff" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="52"/>
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#8ddcff" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M -4 -300 L 637 520 A 600 600 0 0 1 644 1250" stroke="#86d8ff" stroke-width="44"/>
             </g>
 
             <!-- 奶油黄 -->
             <g class="beam b-cream">
-              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 88 -300 L 1260 1200" stroke="#ffdfb4" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="52"/>
+              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 88 -300 L 1260 1200" stroke="#ffdfb4" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 88 -300 L 1260 1200" stroke="#ffd79a" stroke-width="44"/>
             </g>
 
             <!-- 绿 -->
             <g class="beam b-green">
-              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 180 -300 L 1352 1200" stroke="#5ce8a2" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="52"/>
+              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 180 -300 L 1352 1200" stroke="#5ce8a2" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 180 -300 L 1352 1200" stroke="#4ddc94" stroke-width="44"/>
             </g>
 
             <!-- 红 -->
             <g class="beam b-red">
-              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="92" opacity=".22" filter="url(#neon-halo)"/>
-              <path d="M 272 -300 L 1444 1200" stroke="#ff5c4c" stroke-width="64" opacity=".62" filter="url(#neon-glow)"/>
-              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="52"/>
+              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="80" opacity=".22" filter="url(#neon-halo)"/>
+              <path d="M 272 -300 L 1444 1200" stroke="#ff5c4c" stroke-width="56" opacity=".62" filter="url(#neon-glow)"/>
+              <path d="M 272 -300 L 1444 1200" stroke="#ff4a3b" stroke-width="44"/>
             </g>
           </g>
         </svg>
@@ -70,7 +70,7 @@ layers:
         z-index: 0;
         transform: scale(1.06);
         background: radial-gradient(115% 85% at 72% 40%,
-                    #0d0f14 0%, #07080c 55%, #030304 100%); /* 主页已有底色可删 */
+                    #0d0f14 0%, #07080c 55%, #030304 100%);
       }
       .neon-wrap svg{ display: block; width: 100%; height: 100%; }
 
@@ -87,14 +87,14 @@ layers:
         from{ opacity: var(--o, .9); }
         to  { opacity: calc(var(--o, .9) * .82); }
       }
-      /* ===== 按主题切换底色 ===== */
+
+      /* ===== 亮色主题：白底 ===== */
       html[data-theme="light"] .neon-wrap{
-        background: #ffffff;          /* 亮色：纯白底 */
+        background: #ffffff;
       }
-      html[data-theme="light"] .neon-wrap svg{
-        opacity: .45;                 /* 白底上光带太亮会发灰，压到 45% */
-        filter: saturate(.9);
-      }
+      /* 可选：白底上想把光带压淡一些，去掉下面这行的注释
+      html[data-theme="light"] .neon-wrap svg{ opacity: .6; }
+      */
       </style>
     displayMode: both
   - type: html
