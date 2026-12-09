@@ -8,22 +8,28 @@ baseColorLight: '' # Light-mode base background color (empty = theme default)
 baseColorDark: '' # Dark-mode base background color (empty = theme default)
 # layers: []
 layers:
-  - type: image
-    src: /data/background/image.webp
-    opacity: 80
-    displayMode: both
+  # - type: image
+  #   src: /data/background/image.webp
+  #   opacity: 80
+  #   displayMode: both
   - type: html
-    htmlType: texture
-    texture: dots
-    opacity: 50
-    displayMode: light
+    htmlType: fx
+    texture: none
     params:
-      color1: '#00000020'
+      color1: "#00000020"
       density: 40
+      scale: 105
+    opacity: 24
+    displayMode: light
+    preset: mesh
   - type: html
     htmlType: fx
     preset: aurora
-    opacity: 30
-    displayMode: both
     params:
-      speed: 0.8
+      speed: 1.5
+      overlayColor: ""
+      overlayOpacity: 0
+      overlayBlur: 0
+    opacity: 100
+    displayMode: both
+    texture: none
