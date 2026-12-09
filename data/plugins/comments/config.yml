@@ -1,6 +1,6 @@
-enabled: true
+enabled: false
 comments:
-  comments: true
+  comments: false
   backend: ""
   walineServerUrl: ""
   attitude: true
