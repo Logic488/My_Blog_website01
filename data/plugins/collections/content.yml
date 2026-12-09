@@ -23,3 +23,16 @@ collections:
     cover: asset://img-179678486833699c675190b9fdc1b16e65e8437239228.jpg
     appendMode: start
     completed: false
+  - name: 算法记录
+    description: 用于记录算法学习过程中的经典/易错/重点题目
+    nodes:
+      - id: leetcode001
+        type: post
+      - id: leetcode002
+        type: post
+    i18n:
+      zh-CN:
+        name: 算法记录
+        description: 用于记录算法学习过程中的经典/易错/重点题目
+    appendMode: start
+    cover: asset://3d663155-92f9-402f-9a14-3307d179abfe.png
