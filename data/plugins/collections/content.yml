@@ -12,6 +12,10 @@ collections:
         type: post
       - id: game_passage6_ARCraiders
         type: post
+      - id: game_passage7_007
+        type: post
+      - id: game_passage8_bladezero
+        type: post
     i18n:
       zh-CN:
         name: Logic游戏评测

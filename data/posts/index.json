@@ -221,7 +221,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     },
     {
       "id": "game_passage8_bladezero",
@@ -241,7 +249,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic游戏评测",
+            "path": "Logic游戏评测"
+          }
+        ]
+      }
     }
   ]
 }
