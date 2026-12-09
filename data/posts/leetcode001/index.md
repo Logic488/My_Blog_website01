@@ -1,7 +1,7 @@
 ---
 title: 两数之和-输入有序数组
 date: 2026-12-02T06:54:20.287Z
-updatedAt: 2026-12-09T06:54:39.289Z
+updatedAt: 2026-12-09T07:15:12.421Z
 tags: 学习, 算法
 author: $site$
 aiGenerated: false
@@ -57,5 +57,20 @@ class Solution:
 
 </details>
 
-LeetCode:
+<details>
+<summary>相关链接</summary>
+
+:
 https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted/solutions/4062930/you-xu-shu-zu-liang-shu-zhi-he-by-hong-s-7n03/
+
+三数之和：https://leetcode.cn/problems/3sum/
+
+统计和小于目标的下标对数目：https://leetcode.cn/problems/count-pairs-whose-sum-is-less-than-target/solutions/4063259/tong-ji-he-xiao-yu-mu-biao-de-xia-biao-d-2zl0/
+
+最接近的三数之和：https://leetcode.cn/problems/3sum-closest/solutions/4063276/zui-jie-jin-de-san-shu-zhi-he-by-hong-se-1gs5/
+
+四数之和：https://leetcode.cn/problems/4sum/solutions/4063603/si-shu-zhi-he-by-hong-se-tuo-la-ji-nop6/
+
+有效三角形的个数：https://leetcode.cn/problems/valid-triangle-number/solutions/4063616/si-shu-zhi-he-by-hong-se-tuo-la-ji-kucy/
+
+</details>
