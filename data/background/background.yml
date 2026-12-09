@@ -9,14 +9,30 @@ baseColorDark: '#000000' # Dark-mode base background color (empty = theme defaul
 # layers: []
 layers:
   - type: html
-    htmlType: custom
+    htmlType: fx
+    preset: aurora
+    texture: none
+    params:
+      speed: 1.5
+      overlayColor: ""
+      overlayOpacity: 0
+      overlayBlur: 0
+    opacity: 84
+    displayMode: both
+  - type: html
+    htmlType: fx
     preset: mesh
     texture: none
     params:
-      color1: "#00000020"
-      density: 40
+      color1: "#636363"
+      density: 24
       scale: 105
-    opacity: 98
+      rotation: 173
+      width: 17
+      overlayColor: "#000000"
+      overlayOpacity: 0
+      overlayBlur: 0
+    opacity: 100
     html: |-
       <div class="neon-wrap">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -97,14 +113,4 @@ layers:
       */
       </style>
     displayMode: both
-  - type: html
-    htmlType: fx
-    preset: aurora
-    texture: none
-    params:
-      speed: 1.5
-      overlayColor: ""
-      overlayOpacity: 0
-      overlayBlur: 0
-    opacity: 84
-    displayMode: both
+    scan: true
