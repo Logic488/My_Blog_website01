@@ -11,7 +11,7 @@ lang: zh-CN
 ---
 <details>
 <summary>主观评分</summary>
-9/10
+8.8/10
 </details>
 
 ![9a8310388669499f09ae80b815a4e07429da652d97b112ee.webp](9a8310388669499f09ae80b815a4e07429da652d97b112ee.webp)

@@ -11,7 +11,7 @@ lang: zh-CN
 ---
 <details>
 <summary>主观评分</summary>
-10/10
+9.5/10
 </details>
 
 ![img-179678652013331728be07e8b99fec584b723bc00c29c.jpg](img-179678652013331728be07e8b99fec584b723bc00c29c.jpg)
