@@ -261,3 +261,56 @@ items:
     type: game
     visible: true
     year: "2024"
+  - cover: asset://media/games/0bd1ab250110699995dcbcfac13d6897d457f939d0287f8dc.png
+    creator:
+      - Insomniac Games
+      - Playstation
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9
+    review: 一部高质量蜘蛛侠游戏作品。扮演蜘蛛侠在城市的高楼大厦间荡蛛丝的感觉非常畅快有趣。战斗系统有趣且花哨，符合蜘蛛侠的风格。主线剧情优秀，聚焦于彼得帕克的内心成长。MJ的潜行关卡稍微有点破坏节奏，但体验不算差。开放世界的罐头属性有点重，但好在蜘蛛侠这个角色足够让人喜爱，即使是荡蛛丝赶路也很有趣了。
+    reviewPostId: ""
+    tags:
+      - 动作
+      - 开放世界
+      - 剧情
+    title: 漫威蜘蛛侠
+    type: game
+    visible: true
+    year: "2018"
+  - cover: asset://media/games/696dbf4e7f8e4806d3351f4cb8cdff93f426ab7126ce4aa50.png
+    creator:
+      - Insomniac Games
+      - Playstation
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.9
+    review: 本作以蜘蛛侠迈尔斯莫拉莱斯为主角，剧情聚焦于迈尔斯如何脱离前辈蜘蛛侠彼得，逐渐自己独立解决问题，成为独当一面的蜘蛛侠。作为ps5的首发护航作之一，本作的画面性能表现惊人。迈尔斯引入的新电击技能为战斗带来了新体验。但在高昂的定价下，游戏内容偏少，主线流程过短是一个槽点。
+    reviewPostId: ""
+    tags:
+      - 动作
+      - 开放世界
+    title: 漫威蜘蛛侠：迈尔斯莫拉莱斯
+    type: game
+    visible: true
+    year: "2020"
+  - cover: asset://media/games/e31340e4d5db08dd9a002dca7950ebe787e83b6936a7a7447.png
+    creator:
+      - Insomniac Games
+      - Playstation
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9.5
+    review: 本作是目前为止剧情最优秀、内容最丰富、体验最友好、战斗最爽快的蜘蛛侠游戏。彼得帕克和迈尔斯莫拉莱斯双主角的设定让游戏性大大增加。主线中的彼得黑化、毒液蜘蛛侠、甚至控制毒液、彼得进化为共生体蜘蛛侠、双蛛大战毒液的大场面让人大开眼界、直呼过瘾。应接不暇的战斗让游戏节奏始终保持刺激。游戏的优化和友好设计也更上一层楼，新增的滑翔系统让赶路的效率更高，ps5实现光追常开、全图无缝传送更是索尼秀肌肉的技术实力体现。游戏剧情对于蜘蛛侠“能力越大，责任越大”也进行了更深入的讨论。这是任何一个蜘蛛侠粉丝都不应该错过的游戏。
+    reviewPostId: ""
+    tags:
+      - 动作
+      - 开放世界
+      - 剧情
+    title: 漫威蜘蛛侠2
+    type: game
+    visible: true
+    year: "2023"
