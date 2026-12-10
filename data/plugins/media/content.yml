@@ -126,3 +126,70 @@ items:
     type: game
     visible: true
     year: "2026"
+  - cover: asset://media/games/IMG_20261210_192717.jpg
+    creator:
+      - Xbox
+      - Playground Games
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9
+    review: 开放世界赛车游戏的所能做出的一切花哨玩法基本上都在这个游戏里面了，乐高DLC让人大开眼界，很有创意，大不列颠的风景很美，随着四季变化，场景、天气也会随之变化。值得一提的是本作优化极其地好，即使是轻薄本也能在画面表现不错的基础上跑出很流畅的帧数，值得现代的游戏开发商学习。
+    reviewPostId: ""
+    tags:
+      - 赛车
+      - 开放世界
+    title: 极限竞速：地平线4
+    type: game
+    visible: true
+    year: "2018"
+  - cover: asset://media/games/IMG_20261210_192805.jpg
+    creator:
+      - Xbox
+      - Playground Games
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9.1
+    review: 地平线嘉年华来到具有独特赛车文化的日本，本作是地平线系列的又一次集大成之作。场景地图比以往丰富了不少，尤其是城市区域，东京的面积很大，标志性元素齐全，城市道路设计密集、合理、又有立体纵深。驾驶手感非常优秀，由于日本盛行漂移文化，所以本作的手感也更倾向于容易漂移。巩固了地平线作为开放世界赛车游戏的绝对标杆地位。
+    reviewPostId: ""
+    tags:
+      - 赛车
+      - 开放世界
+    title: 极限竞速：地平线6
+    type: game
+    visible: true
+    year: "2026"
+  - cover: asset://media/games/IMG_20261210_192839.jpg
+    creator:
+      - Xbox
+      - Playground Games
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.9
+    review: 本作的地图来到了墨西哥，个人对于墨西哥风情地图并不能算很感兴趣，也并没有前作英国那么四季分明。好在驾驶手感如前作一样优秀，游戏内容也十分丰富，尤其是风火轮DLC是本人最爱。总结：开放世界赛车游戏的佼佼者。
+    reviewPostId: ""
+    tags:
+      - 赛车
+      - 开放世界
+    title: 极限竞速：地平线5
+    type: game
+    visible: true
+    year: "2021"
+  - cover: asset://media/games/IMG_20261210_194544.jpg
+    creator:
+      - Ubisoft
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.6
+    review: 轰鸣盛典是飙酷车神的第三部作品，本作的背景地图来到了夏威夷。本作一个很大的长版就是汽车文化的氛围塑造的很好，通过不同的车单任务，了解不同国家、不同品牌、不同风格的汽车文化，车单任务中的演出也做得非常惊艳，尤其是法拉利车单的演出，可以说是震撼人心，完美诠释了法拉利的赛车基因和法拉利为什么是独一无二的法拉利。驾驶手感是偏娱乐的，介于极品飞车和地平线之间，车内视角做得特别好，手部动作自然，驾驶舱建模精致。游戏的车单内容很新，甚至是第一个上线新马王法拉利F80的游戏。缺点是肝度太高，并且诱导内购。总的来讲是地平线系列的有力竞品。
+    reviewPostId: ""
+    tags:
+      - 赛车
+      - 开放世界
+    title: 飙酷车神：轰鸣盛典
+    type: game
+    visible: true
+    year: "2023"
