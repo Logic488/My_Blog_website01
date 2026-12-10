@@ -13,6 +13,7 @@
 import stylesUrl from './styles/media.css?url';
 import mediaCritical from './styles/critical.css?raw';
 import Layout from '../../layouts/Layout.astro';
+import ChronicleImage from '../../components/ChronicleImage.astro';
 import { getTranslation, getLocale } from '../../utils/i18n';
 import { buildLocalizedPath } from '../../utils/routeLocale';
 import { withBase } from '../../utils/basePath';
@@ -176,12 +177,13 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
         >
           <div class="media-card__cover">
             {item.cover ? (
-              <img
-                class="media-card__img"
-                src={withBase(item.cover)}
+              <ChronicleImage
+                src={item.cover}
                 alt={item.title}
+                class="media-card__img"
                 width="300"
                 height="450"
+                sizes="(max-width: 720px) 40vw, 180px"
                 loading="lazy"
                 decoding="async"
               />
@@ -208,6 +210,12 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 <script>
   // ── Library island: sort + filter rows + multi-field search ──
   // Band counts stay whole-library; the results line reports the filtered count.
+  import { isResponsiveRaster, responsiveSrcset } from '../../utils/responsiveImage';
+
+  // Matches the SSR grid: cards are ~150–180px wide, so the 480w variant is
+  // enough even on 2x screens — never download the multi-MB original.
+  const CARD_SIZES = '(max-width: 720px) 40vw, 180px';
+
   let controller: AbortController | null = null;
 
   function escapeHtml(value: string): string {
@@ -310,8 +318,15 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
     const cardHtml = (item: { slug: string; title: string; rating: number | null; cover: string }) => {
       const href = `${payload.base}${payload.lang}/media/${encodeURIComponent(item.slug)}/`;
+      const img = `<img class="media-card__img" src="${escapeHtml(item.cover)}" alt="${escapeHtml(item.title)}" width="300" height="450" loading="lazy" decoding="async" />`;
       const cover = item.cover
-        ? `<img class="media-card__img" src="${escapeHtml(item.cover)}" alt="${escapeHtml(item.title)}" width="300" height="450" loading="lazy" decoding="async" />`
+        ? (isResponsiveRaster(item.cover)
+          ? `<picture>`
+            + `<source srcset="${escapeHtml(responsiveSrcset(item.cover, 'avif'))}" type="image/avif" sizes="${CARD_SIZES}" />`
+            + `<source srcset="${escapeHtml(responsiveSrcset(item.cover, 'webp'))}" type="image/webp" sizes="${CARD_SIZES}" />`
+            + img
+            + `</picture>`
+          : img)
         : `<div class="media-card__placeholder" aria-hidden="true"><span>${escapeHtml(item.title.slice(0, 1))}</span></div>`;
       const rating = item.rating !== null
         ? `<span class="media-card__rating">${item.rating.toFixed(1)}<small> / 10</small></span>`
