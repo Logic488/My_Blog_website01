@@ -314,3 +314,82 @@ items:
     type: game
     visible: true
     year: "2023"
+  - cover: asset://media/games/IMG_20261210_213439.jpg
+    creator:
+      - Rockstar Games
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 9
+    review: 开放世界游戏的标杆。极高的自由度，完整且全面的社会方方面面系统。到底是谁还在买GTA5！
+    reviewPostId: ""
+    tags:
+      - 开放世界
+    title: 侠盗猎车手5
+    type: game
+    visible: true
+    year: "2013"
+  - cover: asset://media/games/IMG_20261210_212725.jpg
+    creator:
+      - Ubisoft
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.4
+    review: 黑客主题的GTA开放世界犯罪游戏。黑客能力的引入给这个游戏增加了很丰富的玩法，可以利用黑客能力进行有创意的犯罪，控制红绿灯、桥梁、车库门来摆脱警察追捕。游戏内对于黑客这种神秘感和科技感塑造的很好，很帅很有代入感。
+    reviewPostId: ""
+    tags:
+      - 开放世界
+      - 犯罪
+    title: 看门狗1
+    type: game
+    visible: true
+    year: "2014"
+  - cover: asset://media/games/IMG_20261210_213040.jpg
+    creator:
+      - Capcom
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.5
+    review: 完美诠释为什么卡普空是动作天尊。动作花哨且丰富，但丁的设计是动作游戏史上的一个巅峰，极高的人物性能和极丰富的招式表，让但丁的操作上限几乎是无穷高。可我这种普通玩家没办法应付这么复杂的性能，只能用咿呀剑法和开摩托车通关了。尼禄的设计也非常精妙，安装不同的机械假手可以有不同的技能效果。鬼泣作为四大传统ACT游戏之一并不是浪得虚名。
+    reviewPostId: ""
+    tags:
+      - 动作
+    title: 鬼泣5
+    type: game
+    visible: true
+    year: "2019"
+  - cover: asset://media/games/IMG_20261210_213256.jpg
+    creator:
+      - Atlus
+      - SEGA
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 9.4
+    review: JRPG中的佼佼者。改变了我对于回合制游戏过时、不好玩的偏见。游戏美术风格精彩得夸张，UI界面只能用“潮”来形容，战斗时JRPG常见的属性相克，但是演出很不错，剧情是日漫常见的热血中二少年拯救世界，实际体验下来非常有代入感。在JRPG这个小众品类，甚至是曾经被歧视的品类，P5的出现很好的为回合制游戏，为JRPG正名：回合制游戏不好玩这个偏见是错误的。而Atlus也向我们展示了，好玩的回合制游戏应该是怎样的。
+    reviewPostId: ""
+    tags:
+      - JRPG
+      - 回合制
+    title: 女神异闻录5
+    type: game
+    visible: true
+    year: "2016"
+  - cover: asset://media/games/IMG_20261210_213129.jpg
+    creator:
+      - Square Enix
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 7.5
+    review: 作为最终幻想系列中的经典神作。游戏带给我的体验较为平淡。音乐和配音毋庸置疑的优秀。由于时代的局限性，玩法设计和一些成长系统、战斗系统都有不同程度的不合理问题。但超越时代的动画CG演出，完成度极高的世界观构建和惊人虐心的剧情反转，让这部作品始终在最终幻想系列粉丝的心中留有一定的分量。
+    reviewPostId: ""
+    tags:
+      - JRPG
+      - 回合制
+    title: 最终幻想10
+    type: game
+    visible: true
+    year: "2001"
