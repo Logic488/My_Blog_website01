@@ -21,6 +21,9 @@
 .media-lib-stats { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
 .media-lib-tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; }
 .media-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.media-detail__tag-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.media-detail__tag-row .media-tags, .media-detail__creators { margin-top:0; }
+.media-detail__tag-label { flex:0 0 auto; padding-top:4px; font-size:0.8rem; }
 .media-card { display:flex; flex-direction:column; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; }
 .media-card__cover { position:relative; aspect-ratio:2/3; overflow:hidden; }
 .media-card__img { width:100%; height:100%; object-fit:cover; display:block; }

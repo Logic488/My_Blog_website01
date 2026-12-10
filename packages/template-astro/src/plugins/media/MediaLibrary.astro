@@ -1,8 +1,9 @@
 ---
 /**
  * Media library — /<locale>/media/movie|game|book/
- * The full shelf for one category: sort (date / rating), title search and
- * rating-band stats on top, a Steam-library style poster grid below.
+ * The full shelf for one category: sort (date / rating), search across title,
+ * styles, countries and creators, rating-band stats on top, and a
+ * Steam-library style poster grid below.
  * The initial grid is server-rendered (works without JS); a small native-JS
  * island re-renders it on sort/search using the JSON payload embedded below.
  * Cards link to the same detail page as the overview shelf.
@@ -67,6 +68,8 @@ const payload = {
     rating: item.rating,
     date: item.date,
     tags: item.tags,
+    country: item.country,
+    creator: item.creator,
     cover: item.cover ? withBase(item.cover) : '',
   })),
 };
@@ -161,7 +164,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 </Layout>
 
 <script>
-  // ── Library island: sort + title search over the embedded payload ──
+  // ── Library island: sort + multi-field search over the embedded payload ──
   // Stats stay whole-library; the results line reports the filtered count.
   let controller: AbortController | null = null;
 
@@ -189,7 +192,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       base: string;
       lang: string;
       strings: { results: string };
-      items: Array<{ slug: string; title: string; rating: number | null; date: string; tags: string[]; cover: string }>;
+      items: Array<{ slug: string; title: string; rating: number | null; date: string; tags: string[]; country: string[]; creator: string[]; cover: string }>;
     };
     try {
       payload = JSON.parse(dataEl.textContent || '{}');
@@ -261,7 +264,8 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       const q = state.q.trim().toLowerCase();
       const filtered = sorted().filter((item) =>
         (!state.tag || (item.tags || []).includes(state.tag))
-        && (!q || item.title.toLowerCase().includes(q)));
+        && (!q || [item.title, ...(item.tags || []), ...(item.country || []), ...(item.creator || [])]
+          .join(' ').toLowerCase().includes(q)));
       grid.innerHTML = filtered.map(cardHtml).join('');
       emptyEl.hidden = filtered.length > 0;
       resultsEl.textContent = payload.strings.results.replace('{count}', String(filtered.length));

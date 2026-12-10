@@ -55,11 +55,17 @@ const emit = defineEmits<{
   'update:modelValue': [value: string[]]
 }>()
 
-const tags = computed<string[]>(() =>
-  Array.isArray(props.modelValue)
-    ? props.modelValue.map((v) => String(v).trim()).filter(Boolean)
-    : [],
-)
+const tags = computed<string[]>(() => {
+  // Legacy scalar values (notably creator before it became multi-label) are
+  // shown as one chip and become an array on the next edit.
+  const source = Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]
+  const out: string[] = []
+  for (const raw of source) {
+    const tag = String(raw ?? '').trim()
+    if (tag && !out.includes(tag)) out.push(tag)
+  }
+  return out
+})
 
 const input = ref('')
 

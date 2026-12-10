@@ -1,9 +1,9 @@
 ---
 /**
  * Media detail — /<locale>/media/<slug>/
- * Cover + rating + short review. When the item references a published post
- * (reviewPostId), a button after the review links to the full review; drafts
- * and deleted posts never produce a dead link.
+ * Cover + creator/country/style chips + rating + short review. When the item
+ * references a published post (reviewPostId), a button after the review links
+ * to the full review; drafts and deleted posts never produce a dead link.
  */
 import stylesUrl from './styles/media.css?url';
 import mediaCritical from './styles/critical.css?raw';
@@ -36,7 +36,6 @@ const reviewHref = item?.reviewPost
   ? buildLocalizedPath(locale, `/post/${item.reviewPost.id}`)
   : '';
 const reviewLabelKey = item ? `media.readReview.${item.type}` : 'media.readReview.game';
-const metaLine = [item?.year, item?.creator].filter(Boolean).join(' · ');
 ---
 
 {libraryType ? (
@@ -82,7 +81,12 @@ const metaLine = [item?.year, item?.creator].filter(Boolean).join(' · ');
         <div class="media-detail__info">
           <div class="media-detail__meta">
             <span class="media-type-badge">{t(`media.${item.type}`)}</span>
-            {metaLine && <span class="media-detail__sub">{metaLine}</span>}
+            {item.year && <span class="media-detail__sub">{item.year}</span>}
+            {item.creator.length > 0 && (
+              <div class="media-tags media-detail__creators" aria-label={t('media.creator')}>
+                {item.creator.map((creator) => <span class="media-tag">{creator}</span>)}
+              </div>
+            )}
           </div>
           <h1 class="media-detail__title">{item.title}</h1>
           {item.rating !== null && (
@@ -90,14 +94,25 @@ const metaLine = [item?.year, item?.creator].filter(Boolean).join(' · ');
               <strong>{item.rating.toFixed(1)}</strong><span> / 10</span>
             </div>
           )}
+          {item.country.length > 0 && (
+            <div class="media-detail__tag-row">
+              <span class="media-detail__tag-label">{t('media.country')}</span>
+              <div class="media-tags">
+                {item.country.map((country) => <span class="media-tag">{country}</span>)}
+              </div>
+            </div>
+          )}
           {item.tags.length > 0 && (
-            <div class="media-tags" aria-label={t('media.tags')}>
-              {item.tags.map((tag) => (
-                <a
-                  class="media-tag"
-                  href={`${buildLocalizedPath(locale, `/media/${item.type}`)}?tag=${encodeURIComponent(tag)}`}
-                >{tag}</a>
-              ))}
+            <div class="media-detail__tag-row">
+              <span class="media-detail__tag-label">{t('media.tags')}</span>
+              <div class="media-tags">
+                {item.tags.map((tag) => (
+                  <a
+                    class="media-tag"
+                    href={`${buildLocalizedPath(locale, `/media/${item.type}`)}?tag=${encodeURIComponent(tag)}`}
+                  >{tag}</a>
+                ))}
+              </div>
             </div>
           )}
 

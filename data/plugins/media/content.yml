@@ -9,7 +9,7 @@ items:
     rating: 9.4
     date: '2026-10-20'
     year: '2014'
-    creator: Christopher Nolan
+    creator: [Christopher Nolan]
     tags: [科幻, 诺兰, 亲情]
     review: |
       示例条目：硬科幻的外壳下讲的是亲情与承诺。诺兰用相对论把「时间」变成了最残忍也最温柔的反派，玉米地、书架与五维空间的呼应值得反复回味。
@@ -23,7 +23,7 @@ items:
     rating: 9.5
     date: '2026-11-15'
     year: '2022'
-    creator: Naughty Dog
+    creator: [Naughty Dog]
     tags: [末世, 叙事, 动作]
     review: |
       示例条目：末世背景下乔尔与艾莉的旅程，叙事节奏和角色塑造依旧是行业天花板。重制版在画面与操作手感上全面现代化，但真正打动人的还是那个充满争议的结局。
@@ -38,7 +38,7 @@ items:
     rating: 9.2
     date: '2026-09-01'
     year: '2006'
-    creator: 刘慈欣
+    creator: [刘慈欣]
     tags: [科幻, 华语, 思想实验]
     review: |
       示例条目：从文革往事一路写到宇宙热寂，尺度扩张得毫不讲理却又逻辑自洽。黑暗森林法则未必是答案，但作为思想实验足够锋利。
@@ -52,7 +52,7 @@ items:
     rating: 9.6
     date: '2026-12-08'
     year: '2010'
-    creator: Christopher Nolan
+    creator: [Christopher Nolan]
     tags: [科幻, 悬疑, 诺兰]
     review: |
       梦境层叠的结构至今看来仍不过时，陀螺的结尾把解读权交给观众，是诺兰最优雅的一次留白。
@@ -67,7 +67,7 @@ items:
     rating: 9.7
     date: '2026-12-05'
     year: '1994'
-    creator: Frank Darabont
+    creator: [Frank Darabont]
     tags: [剧情, 经典, 希望]
     review: |
       希望是危险的东西，也是最好的东西。体制化与自由的对照写得极稳，结尾的海滩值得所有铺垫。
@@ -82,7 +82,7 @@ items:
     rating: 9.5
     date: '2026-12-01'
     year: '1993'
-    creator: 陈凯歌
+    creator: [陈凯歌]
     tags: [剧情, 华语, 经典]
     review: |
       戏与人生互文，个体被时代裹挟的无力感拍得彻骨。程蝶衣的不疯魔不成活，是华语影史最重的角色之一。
@@ -97,7 +97,7 @@ items:
     rating: 9.4
     date: '2026-11-27'
     year: '2001'
-    creator: 宫崎骏
+    creator: [宫崎骏]
     tags: [动画, 宫崎骏, 奇幻]
     review: |
       汤屋是一个缩微的社会寓言，名字与劳动的设定温柔又锋利。宫崎骏的想象力在这里毫无边界。
@@ -112,7 +112,7 @@ items:
     rating: 8.9
     date: '2026-11-20'
     year: '2023'
-    creator: Christopher Nolan
+    creator: [Christopher Nolan]
     tags: [传记, 诺兰, 历史]
     review: |
       听证会交叉剪辑把主观视点玩到极致，三小时密度惊人。音效设计比画面更先抵达压迫感。
@@ -127,7 +127,7 @@ items:
     rating: 8.5
     date: '2026-11-12'
     year: '2024'
-    creator: Denis Villeneuve
+    creator: [Denis Villeneuve]
     tags: [科幻, 史诗, 视听]
     review: |
       视听规模仍是行业标杆，沙虫骑乘段落值回票价。但人物动机转折偏快，史诗感略牺牲了细腻。
@@ -142,7 +142,7 @@ items:
     rating: 8.8
     date: '2026-11-03'
     year: '2023'
-    creator: Joaquim Dos Santos
+    creator: [Joaquim Dos Santos]
     tags: [动画, 超英, 视听]
     review: |
       每种画风对应一个宇宙的情绪，视觉语言即叙事。断章式结尾是唯一扣分项。
@@ -157,7 +157,7 @@ items:
     rating: 9.1
     date: '2026-10-25'
     year: '2017'
-    creator: Lee Unkrich
+    creator: [Lee Unkrich]
     tags: [动画, 亲情, 音乐]
     review: |
       死亡不是终点，遗忘才是。皮克斯把墨西哥亡灵节拍成了全人类共通的亲情课。
@@ -172,7 +172,7 @@ items:
     rating: 8.7
     date: '2026-10-16'
     year: '2019'
-    creator: 奉俊昊
+    creator: [奉俊昊]
     tags: [悬疑, 社会, 韩国]
     review: |
       空间调度即阶级隐喻，半地下室与豪宅的垂直关系贯穿全片。类型切换毫不生硬。
@@ -187,7 +187,8 @@ items:
     rating: 8.9
     date: '2026-10-02'
     year: '2016'
-    creator: Byron Howard
+    creator: [Byron Howard, 迪士尼]
+    country: [美国]
     tags: [动画, 喜剧, 社会]
     review: |
       用动物城讲偏见与刻板印象，剧本工整得几乎可以当编剧教材。笑点与议题平衡得好。
@@ -202,7 +203,7 @@ items:
     rating: 8.4
     date: '2026-09-21'
     year: '2022'
-    creator: 新海诚
+    creator: [新海诚]
     tags: [动画, 新海诚, 奇幻]
     review: |
       关门之旅串联废墟与记忆，灾难主题处理得克制。公路段节奏略散，但情感落点准。
@@ -217,7 +218,7 @@ items:
     rating: 8.6
     date: '2026-09-10'
     year: '2022'
-    creator: 井上雄彦
+    creator: [井上雄彦]
     tags: [动画, 运动, 热血]
     review: |
       以宫城视角重述山王战，回忆与比赛交叉剪辑大胆。最后无声的一分钟是影院级的高光。
@@ -232,7 +233,7 @@ items:
     rating: 8.3
     date: '2026-08-28'
     year: '2023'
-    creator: 郭帆
+    creator: [郭帆]
     tags: [科幻, 华语, 灾难]
     review: |
       太空电梯长镜头开门见山，工业质感扎实。多线叙事略满，但数字生命线提出了真问题。
@@ -247,7 +248,7 @@ items:
     rating: 8.6
     date: '2026-08-15'
     year: '2019'
-    creator: Todd Phillips
+    creator: [Todd Phillips]
     tags: [犯罪, 心理, DC]
     review: |
       华金·菲尼克斯的肢体表演撑起全片，城市脏郁的摄影与配乐一体。立场争议之外，作者表达完整。
@@ -262,7 +263,7 @@ items:
     rating: 8.8
     date: '2026-07-30'
     year: '2009'
-    creator: James Cameron
+    creator: [James Cameron]
     tags: [科幻, 视听, 史诗]
     review: |
       3D 与动作捕捉的里程碑，潘多拉的生态设计至今耐看。故事简单但执行满分。
@@ -277,7 +278,7 @@ items:
     rating: 9.0
     date: '2026-07-12'
     year: '1997'
-    creator: James Cameron
+    creator: [James Cameron]
     tags: [爱情, 灾难, 经典]
     review: |
       灾难段落的空间逻辑清晰到可以画平面图，爱情线俗却有效。工业水准的教科书。
@@ -292,7 +293,7 @@ items:
     rating: 7.2
     date: '2026-06-25'
     year: '2023'
-    creator: 张艺谋
+    creator: [张艺谋]
     tags: [悬疑, 华语, 喜剧]
     review: |
       院落空间的调度有趣，反转密度高但后半略失控。配乐喧宾夺主是明显短板。
@@ -307,7 +308,7 @@ items:
     rating: 6.8
     date: '2026-06-10'
     year: '2023'
-    creator: 崔睿 / 刘翔
+    creator: [崔睿, 刘翔]
     tags: [悬疑, 华语, 犯罪]
     review: |
       悬疑外壳包装议题先行，反转服务表达而非逻辑。商业完成度尚可，细想漏洞偏多。
@@ -322,7 +323,7 @@ items:
     rating: 6.5
     date: '2026-05-22'
     year: '2023'
-    creator: 申奥
+    creator: [申奥]
     tags: [犯罪, 华语, 社会]
     review: |
       题材价值大于电影本体，反诈科普意义明确。人物扁平，后半段说教感重。
@@ -336,7 +337,7 @@ items:
     cover: asset://media/movies/the-pig-the-snake-and-the-pigeon.svg
     date: '2026-05-06'
     year: '2023'
-    creator: 黄精甫
+    creator: [黄精甫]
     tags: [犯罪, 华语, 邪典]
     review: |
       尺度与邪典气质在华语商业片里罕见，礼堂段落令人脊背发凉。评分留待二刷后补。

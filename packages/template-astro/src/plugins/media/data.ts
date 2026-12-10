@@ -9,12 +9,14 @@
  * Item shape (content.yml):
  *   items:
  *     - id: the-last-of-us-part-1   # optional explicit URL slug
- *       type: game                  # movie | tv | game | book
+ *       type: game                  # movie | game | book
  *       title: 最后生还者 Part I
  *       cover: /assets/media/tlou.webp
  *       rating: 9.5                 # 0–10, one decimal; empty = unrated
  *       year: '2022'                # optional
- *       creator: Naughty Dog        # optional (director / studio / author)
+ *       creator: [Naughty Dog]      # optional multi-label creators
+ *       country: [美国]             # optional multi-label countries/regions
+ *       tags: [末世, 叙事]           # optional styles (genre chips)
  *       review: |                   # short review shown on the detail page
  *         …
  *       reviewPostId: game_passage2_TLOU  # optional full-review post
@@ -49,10 +51,13 @@ export interface MediaItem {
   rating: number | null;
   /** Shelf date (YYYY-MM-DD, when the entry was added); '' when unset. */
   date: string;
-  /** Free-input tags (trimmed, deduped); shown on detail + library filters. */
+  /** Free-input style/genre tags (trimmed, deduped); detail + library filters. */
   tags: string[];
   year: string;
-  creator: string;
+  /** Multi-label directors / studios / authors; legacy scalar YAML is accepted. */
+  creator: string[];
+  /** Multi-label countries or regions. */
+  country: string[];
   review: string;
   /** Raw post id as configured (may point to a draft/missing post). */
   reviewPostId: string;
@@ -89,11 +94,11 @@ function normalizeDate(value: unknown): string {
   return s;
 }
 
-/** Tags: string array, trimmed / deduped / non-empty; other shapes ignored. */
+/** Tag lists: arrays preferred; legacy scalar strings become one-item lists. */
 function normalizeTags(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
+  const source = Array.isArray(value) ? value : [value];
   const out: string[] = [];
-  for (const raw of value) {
+  for (const raw of source) {
     const tag = String(raw ?? '').trim();
     if (tag && !out.includes(tag)) out.push(tag);
   }
@@ -192,7 +197,8 @@ function load(dir: string) {
       date: normalizeDate(raw.date),
       tags: normalizeTags(raw.tags),
       year: String(raw.year || '').trim(),
-      creator: String(raw.creator || '').trim(),
+      creator: normalizeTags(raw.creator),
+      country: normalizeTags(raw.country),
       reviewPostId: String(raw.reviewPostId || '').trim(),
       visible: raw.visible !== false,
       i18n,
@@ -224,6 +230,7 @@ function itemsFor(dir: string, locale?: string): MediaItem[] {
         tags: item.tags,
         year: item.year,
         creator: item.creator,
+        country: item.country,
         review: localized?.review || item.sourceReview,
         reviewPostId: postId,
         reviewPost: postTitle !== undefined ? { id: postId, title: postTitle } : null,
@@ -279,10 +286,13 @@ export function readMediaLibrarySearchDocs(dir: string, locale?: string): Array<
 export function readMediaSearchDocs(dir: string, locale?: string): Array<{
   slug: string; mediaType: MediaType; title: string; description: string;
 }> {
-  return itemsFor(dir, locale).map((item) => ({
-    slug: item.slug,
-    mediaType: item.type,
-    title: item.title,
-    description: item.review.slice(0, 160),
-  }));
+  return itemsFor(dir, locale).map((item) => {
+    const metadata = [...item.creator, ...item.country, ...item.tags].join(' · ');
+    return {
+      slug: item.slug,
+      mediaType: item.type,
+      title: item.title,
+      description: [metadata, item.review].filter(Boolean).join(' — ').slice(0, 220),
+    };
+  });
 }
