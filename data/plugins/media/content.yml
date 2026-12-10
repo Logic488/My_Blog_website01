@@ -16,51 +16,6 @@ items:
 
       配乐与实景质感是加分项，黑洞的视觉呈现至今仍是标杆。
     visible: true
-  - id: breaking-bad
-    type: tv
-    title: 绝命毒师
-    cover: asset://media/tv/breaking-bad.svg
-    rating: 9.6
-    date: '2026-12-06'
-    year: '2008'
-    creator: Vince Gilligan
-    tags: [犯罪, 美剧, 经典]
-    review: |
-      示例条目：从化学老师到毒枭的堕落曲线写得极其耐心，镜头语言与配乐皆是教科书级。
-    visible: true
-    i18n:
-      en:
-        title: 'Breaking Bad'
-  - id: reply-1988
-    type: tv
-    title: 请回答1988
-    cover: asset://media/tv/reply-1988.svg
-    rating: 9.5
-    date: '2026-11-18'
-    year: '2015'
-    creator: 申源浩
-    tags: [亲情, 韩剧, 喜剧]
-    review: |
-      示例条目：双门洞五家人的日常把亲情与邻里拍得温热，笑点与泪点都落在细节里。
-    visible: true
-    i18n:
-      en:
-        title: 'Reply 1988'
-  - id: the-long-season
-    type: tv
-    title: 漫长的季节
-    cover: asset://media/tv/the-long-season.svg
-    rating: 9.2
-    date: '2026-10-12'
-    year: '2023'
-    creator: 辛爽
-    tags: [悬疑, 华语, 社会]
-    review: |
-      示例条目：悬案外壳下是东北下岗潮的时代挽歌，往前看别回头的后劲极大。
-    visible: true
-    i18n:
-      en:
-        title: 'The Long Season'
   - id: the-last-of-us-part-1
     type: game
     title: 最后生还者 Part I

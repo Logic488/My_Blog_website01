@@ -31,8 +31,8 @@ import { loadMergedSiteConfig } from '../../utils/pluginConfigs';
 import { slugifyCollectionName } from '../../../../shared/src/collections';
 import { normalizePostLocale } from '../../../../shared/src/translations';
 
-export type MediaType = 'movie' | 'tv' | 'game' | 'book';
-export const MEDIA_TYPES: readonly MediaType[] = ['movie', 'tv', 'game', 'book'];
+export type MediaType = 'movie' | 'game' | 'book';
+export const MEDIA_TYPES: readonly MediaType[] = ['movie', 'game', 'book'];
 
 /** Reserved nested slugs: /<lang>/media/movie|game|book/ render the library page. */
 export const MEDIA_LIBRARY_SLUGS: readonly MediaType[] = MEDIA_TYPES;
@@ -256,7 +256,6 @@ export function readMediaLibrarySearchDocs(dir: string, locale?: string): Array<
   const zh = normalizePostLocale(locale) !== 'en';
   const labels: Record<MediaType, [string, string]> = {
     movie: ['电影库', 'Film library'],
-    tv: ['电视剧库', 'TV library'],
     game: ['游戏库', 'Game library'],
     book: ['书库', 'Book library'],
   };

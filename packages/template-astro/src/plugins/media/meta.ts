@@ -7,7 +7,7 @@ export const mediaMeta = {
   id: 'media',
   key: 'media',
   name: 'Media 影音',
-  description: '电影、电视剧、游戏与书的封面陈列、评分与简评，可关联长文评测',
+  description: '电影、游戏与书的封面陈列、评分与简评，可关联长文评测',
   featureFlag: 'enabled',
   schemaId: 'chronicle:media',
   filePath: 'data/plugins/media/config.yml',

@@ -22,6 +22,8 @@
       :empty-text="emptyText"
       :add-types="addTypes"
       :type-field="typeField"
+      :allow-repeated-types="allowRepeatedTypes"
+      :unnamed-text="hasProfileSource ? undefined : t('settings.cardUnnamed')"
       :editable="editable"
       :secondary-optional="secondaryOptional"
       @add="onAdd"
@@ -43,7 +45,7 @@
             <img :src="resolveUrl(sourceAvatar)" :alt="sourceName" />
           </div>
           <div class="card-modal__preview-text">
-            <strong v-if="titleKey">{{ sourceName || t('settings.friendCardUnnamed') }}</strong>
+            <strong v-if="titleKey">{{ sourceName || unnamedFallback }}</strong>
             <p v-if="subtitleKey">{{ sourceBio || '' }}</p>
           </div>
         </div>
@@ -170,6 +172,10 @@ const subtitleKey = computed(() => props.schema['x-card-subtitle-key'] || 'intro
 const hasProfileSource = computed(() =>
   !isCompactList.value && 'profile' in cardPropSchemas.value)
 
+/** Neutral placeholder for empty titles outside friend lists. */
+const unnamedFallback = computed(() =>
+  hasProfileSource.value ? t('settings.friendCardUnnamed') : t('settings.cardUnnamed'))
+
 // ── Compact mode (items are plain strings — e.g. share channels) ──
 // Full CardListEditor functionality (drag/edit/remove/add) via the compact
 // layout; editing a string item = picking a value from the pool in the modal.
@@ -232,6 +238,10 @@ const addTypes = computed<{ value: string; label: string }[]>(() => {
 
 /** Which card property receives the type value (schema.x-card-type-field). */
 const typeField = computed(() => String(props.schema['x-card-type-field'] || 'style'))
+
+/** Whether the same preset type may appear on multiple cards (schema.x-card-repeat-types).
+ *  Media entries repeat types (many films); friend-style lists keep one card per type. */
+const allowRepeatedTypes = computed(() => props.schema['x-card-repeat-types'] === true)
 
 /** Whether rows can be edited — schema.x-card-editable (default true).
  *  Share-link channel lists have no edit (values come from a fixed pool). */

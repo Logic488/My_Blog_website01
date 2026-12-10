@@ -63,7 +63,7 @@
             </div>
             <div class="card-list__content">
               <div class="card-list__heading">
-                <strong>{{ row.card.name || t('settings.friendCardUnnamed') }}</strong>
+                <strong>{{ row.card.name || unnamedLabel }}</strong>
               </div>
               <p v-if="props.secondaryOptional" class="card-list__intro">
                 <a v-if="row.card.link" :href="row.card.link" target="_blank" rel="noopener noreferrer">{{ row.card.link
@@ -125,6 +125,9 @@ const props = withDefaults(defineProps<{
   editTitle?: string
   removeTitle?: string
   allTypesUsedText?: string
+  /** Placeholder for unnamed rows — friend lists say "某位朋友", generic card
+   *  lists (media entries) pass their own neutral label. */
+  unnamedText?: string
   /** Preset types for the add popup — when set, + opens a type menu; used
    *  types are disabled (each type appears at most once). When empty, +
    *  creates directly (no popup). */
@@ -221,6 +224,7 @@ const dragButtonTitle = computed(() => props.dragTitle || t('settings.friendCard
 const editButtonTitle = computed(() => props.editTitle || t('settings.friendCardEdit'))
 const removeButtonTitle = computed(() => props.removeTitle || t('settings.friendCardRemove'))
 const allTypesUsedLabel = computed(() => props.allTypesUsedText || t('settings.friendCardAllTypesUsed', 'All types used'))
+const unnamedLabel = computed(() => props.unnamedText || t('settings.friendCardUnnamed'))
 
 function resolveUrl(url: string): string {
   if (!url) return ''
