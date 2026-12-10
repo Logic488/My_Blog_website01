@@ -292,6 +292,7 @@ items:
     tags:
       - 动作
       - 开放世界
+      - 剧情
     title: 漫威蜘蛛侠：迈尔斯莫拉莱斯
     type: game
     visible: true
@@ -325,6 +326,7 @@ items:
     reviewPostId: ""
     tags:
       - 开放世界
+      - 犯罪
     title: 侠盗猎车手5
     type: game
     visible: true
@@ -393,3 +395,108 @@ items:
     type: game
     visible: true
     year: "2001"
+  - cover: asset://media/games/IMG_20261210_221713.jpg
+    creator:
+      - Insomniac Games
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.8
+    review: 作为PS5的首发护航作之一，瑞奇与叮当时空跳转充分展示了PS5的特性，超高速SSD加载实现地图无缝穿梭，Dualsence手柄的触觉反馈和自适应扳机，加上多彩的游戏画面表现给游戏带来了丰富的视觉、触觉感官体验。游戏剧情简单，但演出非常丰富且精彩，Dualsence手柄带来的反馈让游戏操控也变得非常有趣。整个游戏如同一部3A规格的爆米花动画大片。
+    reviewPostId: ""
+    tags:
+      - 线性
+    title: 瑞奇与叮当：时空跳转
+    type: game
+    visible: true
+    year: "2021"
+  - cover: asset://media/games/IMG_20261210_221302.jpg
+    creator:
+      - Naughty Dog
+      - Playstation
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 9.5
+    review: 电影化线性叙事的绝对标杆。恰到好处的叙事节奏，精彩刺激一镜到底的演出，各种大场面战斗一场接着一场，让玩家始终保持适度的紧张感而又不会太疲惫。游戏解密设计巧妙，不会太难但又有一定的挑战。角色塑造很到位。神秘海域系列的收官之作。希望可以出续作。
+    reviewPostId: ""
+    tags:
+      - 线性
+      - 射击
+      - 剧情
+    title: 神秘海域4：盗贼末路
+    type: game
+    visible: true
+    year: "2016"
+  - cover: asset://media/games/IMG_20261210_221513.jpg
+    creator:
+      - VOID Interactive
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 6.8
+    review: |-
+      反恐题材拟真射击游戏，玩家扮演特警进入罪案地点解除威胁，寻找线索，救出人质。最开始测试版的体验很好，特警的性能受限，而罪犯的枪法、速度、意识都很有威胁，甚至会倒在地上装死，趁你不注意时反击，因此难度很高，但沉浸感很强，有很高的可重复游玩价值，和朋友光是在别墅地图就打了几十次才做完任务，很像现实中特警受伤了需要包扎，失血过多会死亡，脚受伤了不能踢门。游戏关卡的案件设计都是来源于真实案件，包括夜店屠杀、拐卖囚禁孩童，部分场景布置让人毛骨悚然。
+
+      但之后正式版发售后的表现让人很失望，机翻中文晦涩难懂，任务设计很无聊，罪犯的强度大大降低，经常都会出现很快杀完罪犯，但是花了大把垃圾时间去找那最后一个失踪的人质，所以这后来和朋友玩了几次就没玩了。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 严阵以待
+    type: game
+    visible: true
+    year: "2021"
+  - cover: asset://media/games/IMG_20261210_221426.jpg
+    creator:
+      - FromSoftware
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 7.3
+    review: 其实是还不错的日式机甲游戏，但是一些游戏设计很难不让人联想到FS社擅长的魂游，比如玩家操控的机甲性能受限，前后摇很长，boss有快慢刀且有读指令的现象。难度对我来说有点过高了。
+    reviewPostId: ""
+    tags:
+      - 线性
+    title: 装甲核心6：境界天火
+    type: game
+    visible: true
+    year: "2023"
+  - cover: asset://media/games/IMG_20261210_221613.jpg
+    creator:
+      - Guerrilla Games
+      - Playstation
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.1
+    review: 地平线系列的世界观设定很有意思，后末日的世界中，远古的高科技和当前的原始部落文化相结合，人类部落与神秘的机械生命、机械动物共同生存。但战斗系统过于单调，绝大部分时间都是用不同的弓箭射击，有些浪费这个精妙的世界观。
+    reviewPostId: ""
+    tags:
+      - 开放世界
+      - 剧情
+    title: 地平线：零之曙光
+    type: game
+    visible: true
+    year: "2020"
+  - cover: asset://media/games/IMG_20261210_221621.jpg
+    creator:
+      - Guerrilla Games
+      - Playstation
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.5
+    review: |-
+      这个游戏最大的意义，就是证明了游骑兵工作室的自研引擎性能表现无敌强劲。在一个巨大的开放世界地图里，水面波光粼粼，天气多变而美丽，远处的山峰高耸入云，近处的花丛随风荡漾，每一处细节都是无比清晰，各个区域的风景都非常有辨识度。世界观依旧非常吸引人，原始部落与高科技相结合，人类与机械生物共同生存。
+
+      战斗玩法相较于前作有了不少升级，技能数丰富，武器种类玩法也很多样，加入了勇气值的设计，对应不同风格的武器技能会消耗勇气值。但弓箭作为主武器，还是存在很大部分时间都是拿弓箭射击的单调情况。攀爬系统也很好，动作流畅，吸附点合理。
+
+      由于个人对这个世界观非常感兴趣，所以探索欲望十足，并没有觉得很罐头。
+    reviewPostId: ""
+    tags:
+      - 开放世界
+    title: 地平线：西之绝境
+    type: game
+    visible: true
+    year: "2022"
