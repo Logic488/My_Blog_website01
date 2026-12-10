@@ -1,11 +1,13 @@
 ---
 /**
  * Media library — /<locale>/media/movie|game|book/
- * The full shelf for one category: sort (date / rating), search across title,
- * styles, countries and creators, rating-band stats on top, and a
- * Steam-library style poster grid below.
- * The initial grid is server-rendered (works without JS); a small native-JS
- * island re-renders it on sort/search using the JSON payload embedded below.
+ * The full shelf for one category. Bilibili-style filter panel on top:
+ *   row 1 sort (highest rated / recently updated), row 2 styles,
+ *   row 3 countries (movie & book only), row 4 rating bands with counts.
+ * Each row scrolls horizontally when it overflows; the search box matches
+ * title, styles, countries and creators. A Steam-library style poster grid
+ * sits below. The initial grid is server-rendered (works without JS); a small
+ * native-JS island re-renders it from the JSON payload embedded below.
  * Cards link to the same detail page as the overview shelf.
  */
 import stylesUrl from './styles/media.css?url';
@@ -28,20 +30,22 @@ const items = sortMediaItems(
   'time',
 );
 
-// Rating bands (whole-library stats; they do not follow the search filter).
+// Rating bands: whole-library counts shown on the filter chips; they do not
+// follow the search/other filters. Ids are shared with the client island.
 const bands = [
-  { label: '9.0–10', test: (r: number) => r >= 9 },
-  { label: '8.0–8.9', test: (r: number) => r >= 8 && r < 9 },
-  { label: '7.0–7.9', test: (r: number) => r >= 7 && r < 8 },
-  { label: '6.0–6.9', test: (r: number) => r >= 6 && r < 7 },
-  { label: '<6.0', test: (r: number) => r < 6 },
+  { id: '9', label: '10–9.0', test: (r: number) => r >= 9 },
+  { id: '8', label: '8.9–8.0', test: (r: number) => r >= 8 && r < 9 },
+  { id: '7', label: '7.9–7.0', test: (r: number) => r >= 7 && r < 8 },
+  { id: '6', label: '6.9–6.0', test: (r: number) => r >= 6 && r < 7 },
+  { id: 'low', label: t('media.library.bandLow'), test: (r: number) => r < 6 },
 ].map((band) => ({
+  id: band.id,
   label: band.label,
   count: items.filter((item) => item.rating !== null && band.test(item.rating)).length,
 }));
 const unratedCount = items.filter((item) => item.rating === null).length;
 
-// Tag filter chips: union of the category's tags, most used first.
+// Style filter chips: union of the category's tags, most used first.
 const tagCounts = new Map<string, number>();
 for (const item of items) {
   for (const tag of item.tags) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
@@ -49,6 +53,17 @@ for (const item of items) {
 const tagStats = [...tagCounts.entries()]
   .map(([tag, count]) => ({ tag, count }))
   .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh'));
+
+// Country filter chips: movie & book only, most used first.
+const countryCounts = new Map<string, number>();
+if (type !== 'game') {
+  for (const item of items) {
+    for (const country of item.country) countryCounts.set(country, (countryCounts.get(country) || 0) + 1);
+  }
+}
+const countryStats = [...countryCounts.entries()]
+  .map(([country, count]) => ({ country, count }))
+  .sort((a, b) => b.count - a.count || a.country.localeCompare(b.country, 'zh'));
 
 const title = t(`media.libraryTitle.${type}`);
 const backHref = `${buildLocalizedPath(locale, '/media')}#${type}`;
@@ -92,9 +107,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
     </a>
     <h1 class="section-title">{title}</h1>
 
-    <div class="media-lib-toolbar">
-      <button type="button" class="media-lib-sort is-active" data-sort="time" aria-pressed="true">{t('media.library.sortTime')}</button>
-      <button type="button" class="media-lib-sort" data-sort="rating" aria-pressed="false">{t('media.library.sortRating')}</button>
+    <div class="media-lib-searchbar">
       <input
         class="media-lib-search"
         id="media-lib-search"
@@ -102,26 +115,55 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
         placeholder={t('media.library.search')}
         aria-label={t('media.library.search')}
       />
+      <span class="media-lib-total">{t('media.library.total').replace('{count}', String(items.length))}</span>
     </div>
 
-    <div class="media-lib-stats">
-      <span class="media-lib-stat media-lib-stat--total">{t('media.library.total').replace('{count}', String(items.length))}</span>
-      {bands.map((band) => (
-        <span class="media-lib-stat">{band.label} · {band.count}</span>
-      ))}
-      {unratedCount > 0 && (
-        <span class="media-lib-stat">{t('media.library.unrated')} · {unratedCount}</span>
-      )}
-    </div>
-
-    {tagStats.length > 0 && (
-      <div class="media-lib-tags" id="media-lib-tags" aria-label={t('media.library.filterTags')}>
-        <span class="media-lib-tags__label">{t('media.library.filterTags')}</span>
-        {tagStats.map((entry) => (
-          <button type="button" class="media-lib-tag" data-tag={entry.tag} aria-pressed="false">{entry.tag} · {entry.count}</button>
-        ))}
+    <div class="media-filters">
+      <div class="media-filter-row" id="media-lib-sorts" aria-label={t('media.library.filterSort')}>
+        <span class="media-filter-row__label">{t('media.library.filterSort')}</span>
+        <div class="media-filter-row__scroll">
+          <button type="button" class="media-filter-chip" data-sort="rating" aria-pressed="false">{t('media.library.sortRating')}</button>
+          <button type="button" class="media-filter-chip is-active" data-sort="time" aria-pressed="true">{t('media.library.sortTime')}</button>
+        </div>
       </div>
-    )}
+
+      {tagStats.length > 0 && (
+        <div class="media-filter-row" id="media-lib-tags" aria-label={t('media.library.filterStyle')}>
+          <span class="media-filter-row__label">{t('media.library.filterStyle')}</span>
+          <div class="media-filter-row__scroll">
+            <button type="button" class="media-filter-chip is-active" data-tag="" aria-pressed="true">{t('media.library.allStyles')}</button>
+            {tagStats.map((entry) => (
+              <button type="button" class="media-filter-chip" data-tag={entry.tag} aria-pressed="false">{entry.tag}</button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {type !== 'game' && countryStats.length > 0 && (
+        <div class="media-filter-row" id="media-lib-countries" aria-label={t('media.library.filterCountry')}>
+          <span class="media-filter-row__label">{t('media.library.filterCountry')}</span>
+          <div class="media-filter-row__scroll">
+            <button type="button" class="media-filter-chip is-active" data-country="" aria-pressed="true">{t('media.library.allCountries')}</button>
+            {countryStats.map((entry) => (
+              <button type="button" class="media-filter-chip" data-country={entry.country} aria-pressed="false">{entry.country}</button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="media-filter-row" id="media-lib-bands" aria-label={t('media.library.filterRating')}>
+        <span class="media-filter-row__label">{t('media.library.filterRating')}</span>
+        <div class="media-filter-row__scroll">
+          <button type="button" class="media-filter-chip is-active" data-band="" aria-pressed="true">{t('media.library.allRatings')}</button>
+          {bands.map((band) => (
+            <button type="button" class="media-filter-chip" data-band={band.id} aria-pressed="false">{band.label} · {band.count}</button>
+          ))}
+          {unratedCount > 0 && (
+            <button type="button" class="media-filter-chip" data-band="unrated" aria-pressed="false">{t('media.library.unrated')} · {unratedCount}</button>
+          )}
+        </div>
+      </div>
+    </div>
 
     <p class="media-lib-results" id="media-lib-results">{resultsText(items.length)}</p>
 
@@ -164,8 +206,8 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 </Layout>
 
 <script>
-  // ── Library island: sort + multi-field search over the embedded payload ──
-  // Stats stay whole-library; the results line reports the filtered count.
+  // ── Library island: sort + filter rows + multi-field search ──
+  // Band counts stay whole-library; the results line reports the filtered count.
   let controller: AbortController | null = null;
 
   function escapeHtml(value: string): string {
@@ -201,23 +243,42 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
     }
     if (!Array.isArray(payload.items)) return;
 
-    const sortButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.media-lib-sort'));
-    const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.media-lib-tag'));
-    const knownTags = new Set(tagButtons.map((btn) => btn.dataset.tag || ''));
+    const sortButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#media-lib-sorts .media-filter-chip'));
+
+    // Filter rows share one chip-group mechanism: '' is the "all" chip.
+    type FilterKey = 'tag' | 'country' | 'band';
+    const groups: Array<{ key: FilterKey; attr: string; buttons: HTMLButtonElement[] }> = [
+      { key: 'tag', attr: 'tag', buttons: Array.from(document.querySelectorAll<HTMLButtonElement>('#media-lib-tags .media-filter-chip')) },
+      { key: 'country', attr: 'country', buttons: Array.from(document.querySelectorAll<HTMLButtonElement>('#media-lib-countries .media-filter-chip')) },
+      { key: 'band', attr: 'band', buttons: Array.from(document.querySelectorAll<HTMLButtonElement>('#media-lib-bands .media-filter-chip')) },
+    ];
+    const knownTags = new Set(groups[0].buttons.map((btn) => btn.dataset.tag || ''));
     const urlTag = new URLSearchParams(location.search).get('tag') || '';
-    const state: { sort: 'time' | 'rating'; q: string; tag: string } = {
+    const state: { sort: 'time' | 'rating'; q: string; tag: string; country: string; band: string } = {
       sort: 'time',
       q: '',
       tag: knownTags.has(urlTag) ? urlTag : '',
+      country: '',
+      band: '',
     };
 
-    const syncTagButtons = () => {
-      tagButtons.forEach((btn) => {
-        const active = btn.dataset.tag === state.tag;
+    const bandTests: Record<string, (r: number | null) => boolean> = {
+      '9': (r) => r !== null && r >= 9,
+      '8': (r) => r !== null && r >= 8 && r < 9,
+      '7': (r) => r !== null && r >= 7 && r < 8,
+      '6': (r) => r !== null && r >= 6 && r < 7,
+      low: (r) => r !== null && r < 6,
+      unrated: (r) => r === null,
+    };
+
+    const syncGroup = (group: { key: FilterKey; attr: string; buttons: HTMLButtonElement[] }) => {
+      group.buttons.forEach((btn) => {
+        const active = (btn.dataset[group.attr] || '') === state[group.key];
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
     };
+    const syncGroups = () => groups.forEach(syncGroup);
 
     const syncTagUrl = () => {
       const query = state.tag ? `?tag=${encodeURIComponent(state.tag)}` : '';
@@ -262,8 +323,11 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
     const render = () => {
       const q = state.q.trim().toLowerCase();
+      const bandTest = state.band ? bandTests[state.band] : null;
       const filtered = sorted().filter((item) =>
         (!state.tag || (item.tags || []).includes(state.tag))
+        && (!state.country || (item.country || []).includes(state.country))
+        && (!bandTest || bandTest(item.rating))
         && (!q || [item.title, ...(item.tags || []), ...(item.country || []), ...(item.creator || [])]
           .join(' ').toLowerCase().includes(q)));
       grid.innerHTML = filtered.map(cardHtml).join('');
@@ -271,14 +335,17 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       resultsEl.textContent = payload.strings.results.replace('{count}', String(filtered.length));
     };
 
-    tagButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tag = btn.dataset.tag || '';
-        state.tag = state.tag === tag ? '' : tag;
-        syncTagButtons();
-        syncTagUrl();
-        render();
-      }, { signal });
+    groups.forEach((group) => {
+      group.buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const value = btn.dataset[group.attr] || '';
+          // Clicking the active chip again resets to "all"; "all" sets ''.
+          state[group.key] = state[group.key] === value ? '' : value;
+          syncGroup(group);
+          if (group.key === 'tag') syncTagUrl();
+          render();
+        }, { signal });
+      });
     });
 
     sortButtons.forEach((btn) => {
@@ -309,7 +376,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
     state.q = searchEl.value;
     const returnTag = new URLSearchParams(location.search).get('tag') || '';
     if (knownTags.has(returnTag)) state.tag = returnTag;
-    syncTagButtons();
+    syncGroups();
     render();
   }
 
