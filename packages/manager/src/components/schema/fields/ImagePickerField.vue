@@ -40,6 +40,7 @@
         :restrictedTypes="['image']"
         :allowUpload="true"
         :initialSelectedUrl="modelValue"
+        :assetsSubdir="assetsSubdir"
         @select="handleFilePickerSelect"
         @cancel="handleFilePickerCancel"
       />
@@ -60,10 +61,25 @@ const props = defineProps<{
   placeholder?: string
   chooseLabel?: string
   clearLabel?: string
+  /** Sibling field values (card draft) — used by x-assets-dir-field maps. */
+  formData?: Record<string, any>
 }>()
 
 const isPickerOnly = computed(() => !!(props.schema?.['x-picker-only']))
 const targetDir = computed(() => (props.schema as any)?.['x-target-dir'] || '')
+// Per-category asset folder: the picker lists it and uploads land in it.
+// `x-assets-dir-map` keys off a sibling field (e.g. media type → media/movies);
+// `x-assets-dir` is a static fallback. Relative to data/assets.
+const assetsSubdir = computed(() => {
+  const schema = props.schema as any
+  const map = schema?.['x-assets-dir-map']
+  const field = schema?.['x-assets-dir-field']
+  if (map && field) {
+    const key = String(props.formData?.[field] ?? '')
+    if (map[key]) return String(map[key])
+  }
+  return String(schema?.['x-assets-dir'] || '')
+})
 const avatarId = computed(() => String((props.schema as any)?.['x-avatar-id'] || ''))
 // The avatar path stays stable (`data/avatar/site.png`) while its bytes change.
 // A version query on the preview URL only (never in the stored model) forces

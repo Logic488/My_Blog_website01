@@ -202,6 +202,8 @@ const props = defineProps<{
   postId?: string
   /** 当前已选资源（如头像 /data/avatar/xxx.png）：列表里注入并预选中 */
   initialSelectedUrl?: string
+  /** 限定 assets 子目录（相对 data/assets，如 media/movies）：列表与上传都落在该目录 */
+  assetsSubdir?: string
 }>()
 
 const emit = defineEmits<{
@@ -375,8 +377,9 @@ async function loadCloudFiles() {
 
     try {
         const isPost = currentSource.value === 'post' && props.postId
-        const dir = isPost ? `data/posts/${props.postId}` : 'data/assets'
-        const urlBase = isPost ? `/data/posts/${props.postId}` : '/data/assets'
+        const assetsBase = props.assetsSubdir ? `data/assets/${props.assetsSubdir}` : 'data/assets'
+        const dir = isPost ? `data/posts/${props.postId}` : assetsBase
+        const urlBase = isPost ? `/data/posts/${props.postId}` : `/${assetsBase}`
         const names = await readDir(dir)
         const filtered = isPost ? names.filter(n => n !== 'index.md' && n !== 'index.json') : names
         const list = filtered.map((name) => ({
@@ -578,8 +581,9 @@ async function uploadFileToServer(file: File) {
         const isElec = typeof window !== 'undefined' && !!(window as any).chronicleElectron?.isElectron
         const safeName = file.name.replace(/[^\w.\-一-鿿]/g, '_')
         const isPost = currentSource.value === 'post' && props.postId
-        const destDir = isPost ? `data/posts/${props.postId}` : 'data/assets'
-        const urlBase = isPost ? `/data/posts/${props.postId}` : '/data/assets'
+        const assetsBase = props.assetsSubdir ? `data/assets/${props.assetsSubdir}` : 'data/assets'
+        const destDir = isPost ? `data/posts/${props.postId}` : assetsBase
+        const urlBase = isPost ? `/data/posts/${props.postId}` : `/${assetsBase}`
         if (isElec) {
             const buf = await file.arrayBuffer()
             const base64 = btoa(String.fromCharCode(...new Uint8Array(buf)))

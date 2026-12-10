@@ -94,6 +94,7 @@
                 :field-key="field.key"
                 :field-schema="field.schema"
                 :model-value="draftCard[field.key]"
+                :form-data="draftCard"
                 @update:model-value="(v: any) => { if (draftCard) draftCard[field.key] = v }"
               />
             </div>
@@ -110,6 +111,7 @@
             :field-key="field.key"
             :field-schema="field.schema"
             :model-value="draftCard[field.key]"
+            :form-data="draftCard"
             @update:model-value="(v: any) => { if (draftCard) draftCard[field.key] = v }"
           />
         </div>
@@ -120,6 +122,7 @@
             :field-key="field.key"
             :field-schema="field.schema"
             :model-value="draftCard[field.key]"
+            :form-data="draftCard"
             @update:model-value="(v: any) => { if (draftCard) draftCard[field.key] = v }"
           />
         </div>
