@@ -41,7 +41,7 @@ items:
       - 末世
       - 叙事
       - 动作
-    title: 最后生还者 Part I
+    title: 最后生还者 Part 1
     type: game
     visible: true
     year: "2022"
@@ -449,3 +449,106 @@ items:
     type: movie
     visible: true
     year: "2023"
+  - cover: asset://media/games/IMG_20261210_180442.jpg
+    creator:
+      - Naughty Dog
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9.1
+    review: 动作系统、画面表现、游戏细节超越时代，剧情饱受争议但个人认为合理，政治正确元素的确存在，双线叙事的节奏有些混乱，加上前作艾莉和乔尔的塑造过于出众，导致玩家无法喜爱并共情艾比这个新角色。总体表现依然是顶尖的好游戏。
+    reviewPostId: game_passage3_TLOU2
+    tags:
+      - 剧情
+      - 线性
+      - 动作
+    title: 最后生还者 Part 2
+    type: game
+    visible: true
+    year: "2020"
+  - cover: asset://media/games/IMG_20261210_182656.jpg
+    creator: []
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9
+    review: 游戏创意十足，画风新颖，音乐、美术资产丰富且奢侈，玩法新颖有乐趣，突破了本就饱和的团队竞技射击游戏的公式玩法。但运营不佳，制作组强行搞电竞，国内被TX买断锁国区，玩家流失严重，社区没有新鲜血液，不断地更新机制也让很多玩家疲劳且失去信心。
+    reviewPostId: game_passage5_TF
+    tags:
+      - FPS
+      - 射击
+      - 多人在线
+    title: The Finals
+    type: game
+    visible: true
+    year: "2023"
+  - cover: asset://media/games/IMG_20261210_183213.png
+    creator:
+      - Polyphony Digital
+      - Playstation
+      - 山内一典
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 10
+    review: 山内一典的匠心之作，汽车建模的精致程度无可比拟，咖啡厅任务循序渐进，引导玩家一步步进入模拟赛车的世界，游戏内容丰富，免费更新质量高。整个游戏仿佛一座人类汽车文化博物馆。这是没有竞品、独一档的模拟赛车游戏作品。
+    reviewPostId: game_passage4_GT7
+    tags:
+      - 赛车
+    title: 跑车浪漫旅7
+    type: game
+    visible: true
+    year: "2022"
+  - cover: asset://media/games/IMG_20261210_183929.jpg
+    creator:
+      - IOI
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.8
+    review: 神秘海域式的线性叙事游戏。游戏画面舒适，场景丰富。动作系统扎实，近战和枪械的手感都很不错。剧情是经典的007电影式剧情，邦女郎、阿斯顿马丁、Q博士等要素齐全。后期潜行解密关卡有些简单且重复度高，Q博士的机关装置用处有限，绝大多数游戏关卡没有特别多的可重复游玩价值。
+    reviewPostId: game_passage7_007
+    tags:
+      - 线性
+      - 剧情
+      - 潜行
+      - 动作
+    title: 007:初露锋芒
+    type: game
+    visible: true
+    year: "2026"
+  - cover: asset://media/games/IMG_20261210_184005.jpg
+    creator:
+      - Embark
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9
+    review: 复古科幻的游戏基调很吸引人。Embark的美术、音乐资产依旧奢侈。游戏内的画面、音效有很强的电影质感，并且对虚幻5的性能优化有一个很高的水平。背景设定有趣、有神秘感。玩法建立在玩家道德上的设计很有创意。但游戏内容不够丰富、产能低下、完全不听取玩家社区建议让这个本来底子很好的游戏显得有点可惜。
+    reviewPostId: game_passage6_ARCraiders
+    tags:
+      - 射击
+      - 在线多人
+      - 搜打撤
+    title: ARCRaiders
+    type: game
+    visible: true
+    year: "2025"
+  - cover: asset://media/games/IMG_20261210_183741.jpg
+    creator:
+      - 灵游坊
+      - 梁其伟
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9.5
+    review: 几乎完美的武侠动作游戏，动作资产和游戏内容堆料丰富到夸张，boss战设计优秀且量大管饱。经验不足导致有一些细节地方还不够完善，但好在动作的长版足够长以至于让玩家不会关注那些瑕疵。序章和第一章开幕的游戏内容过于粗糙导致玩家退款差评，但越到后面越好玩。游戏后期的数值膨胀过于严重，难度完全失调过于简单，后期的boss质量也有一定程度的下滑。总的来说是难得一见的非常爽快的高速武侠动作游戏。
+    reviewPostId: game_passage8_bladezero
+    tags:
+      - 武侠
+      - 动作
+      - 线性
+    title: 影之刃零
+    type: game
+    visible: true
+    year: "2026"
