@@ -193,3 +193,71 @@ items:
     type: game
     visible: true
     year: "2023"
+  - cover: asset://media/games/1b5d136298b2a1171c0027e084bc199e.jpg
+    creator:
+      - DICE
+      - EA
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.5
+    review: 近未来科幻风格战地，人机模式的加入很不错，局内更改配件的设计很实用。优化过于差劲，但是最后一波更新富有诚意，游戏性还不错。
+    reviewPostId: ""
+    tags:
+      - 多人在线
+      - FPS
+      - 射击
+    title: 战地2042
+    type: game
+    visible: true
+    year: "2021"
+  - cover: asset://media/games/IMG_20261210_195937.jpg
+    creator:
+      - Capcom
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.4
+    review: 最容易上手的一代街霸，也是我第一次正式上手格斗游戏。现代模式的加入让不会搓招的新手也可以享受格斗的乐趣，打出很不错的连招。游戏画质很好，机制容易上手，角色建模也都非常漂亮。社区氛围很好，我认为很适合成为年轻人的第一款格斗游戏。
+    reviewPostId: ""
+    tags:
+      - 格斗
+    title: 街头霸王6
+    type: game
+    visible: true
+    year: "2023"
+  - cover: asset://media/games/IMG_20261210_200436.jpg
+    creator:
+      - Resoawn Entertainment
+      - EA
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 9.5
+    review: 很有创意的FPS游戏，剧情流畅，演出质量极佳，游戏关卡的设计充满各种创意，直到现在游玩也不会觉得过时。枪械手感一流，尤其是开机甲的手感非常畅快。但由于游戏太老了，多人游戏的门槛非常高，没什么新鲜血液。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+      - 科幻
+    title: 泰坦陨落2
+    type: game
+    visible: true
+    year: "2016"
+  - cover: asset://media/games/IMG_20261210_200223.jpg
+    creator:
+      - Arrowhead Game Studios
+    country: []
+    date: 2026-12-10
+    id: ""
+    rating: 8.9
+    review: 游戏的背景设定类似星河战队，世界观设定颇有政治讽刺的意味。游戏的底子非常好，枪械手感扎实，星球的环境变化多端风格迥异，战局中可以呼叫各种战略配备、火力支援，能够操作出很有电影干的效果。友伤设定让这个游戏的趣味程度翻倍，和朋友一起总是以意想不到的方式造成友伤，有趣且搞怪。缺点是制作组的运营过于糟糕，但极好的游戏质量又总是能留住一部分玩家且吸引新玩家。是和朋友开黑的不错选择。
+    reviewPostId: ""
+    tags:
+      - 多人在线
+      - 射击
+      - 科幻
+    title: 绝地潜兵2
+    type: game
+    visible: true
+    year: "2024"
