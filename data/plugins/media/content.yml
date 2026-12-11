@@ -500,3 +500,105 @@ items:
     type: game
     visible: true
     year: "2022"
+  - cover: asset://media/games/IMG_20261211_160351.jpg
+    creator:
+      - Infinity Ward
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 7.7
+    review: 战役流程比较短，演出还行但没有特别多的记忆点。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤10：幽灵
+    type: game
+    visible: true
+    year: "2013"
+  - cover: asset://media/games/IMG_20261211_155815.jpg
+    creator:
+      - Sledgehammer Games
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.9
+    review: 最喜欢的一作cod单人战役，充满想象力的高科技装备层出不穷，飞行器、机甲、攀爬手、外骨骼、摩托、无人机，各种飙车、爆炸、建筑倒塌的大场面接连不断，让主线流程始终保持紧张。凯文・史派西的参演和配音塑造了非常立体饱满的反派形象，剧情走向和反转也非常清晰，个人认为是科幻风格的使命召唤中最好的一作。期待未来可以重启高级战争这个IP。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤11：高级战争
+    type: game
+    visible: true
+    year: "2014"
+  - cover: asset://media/games/IMG_20261211_155843.jpg
+    creator:
+      - Treyarch
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 7.8
+    review: T组操刀的黑色行动第三代作品，科幻惊悚风格。主线流程可以分屏多人游玩，和朋友一起玩的。剧情过于谜语人，叙事感觉细碎，夹杂了很多意识流的东西，导致我云里雾里完全不知道主线剧情在讲什么。到了之后的打机器人环节，机器人血太厚数量又多，导致非常难打，很折磨。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤12：黑色行动3
+    type: game
+    visible: true
+    year: "2015"
+  - cover: asset://media/games/IMG_20261211_160115.jpg
+    creator:
+      - Infinity Ward
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.3
+    review: IW操刀的科幻风格的cod。太空科幻风格的叙事非常磅礴大气，战舰空战、太空电梯要素齐全。战场演出非常不错，枪械手感上流，剧情感人，主角以及队友等每个角色的刻画都很饱满，体现出战场上内心的挣扎。是一部质量上乘的科幻军事题材射击游戏。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤13：无限战争
+    type: game
+    visible: true
+    year: "2016"
+  - cover: asset://media/games/IMG_20261211_155959.jpg
+    creator:
+      - Treyarch
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8.6
+    review: T组操刀的本作以冷战为背景，描述了一场充斥着阴谋、谎言、痛苦抉择的揭穿真相的过程。作为现代的使命召唤，本作的枪械手感非常舒适有力，画面表现也更上一层楼。本作的剧情扑朔迷离，随着玩家的不断游玩，逐渐拼凑线索最后找到真相，游戏的最后还提供了两个开放性选项，对应了不同的结局。游戏过程中描述精神世界挣扎的那一段流程非常出色，甚至有恐怖片的气氛，以骇人、巧妙地演出揭穿了主角长久以来被灌输的谎言。是新使命召唤中剧情质量数一数二的作品。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤17：冷战
+    type: game
+    visible: true
+    year: "2020"
+  - cover: asset://media/games/IMG_20261211_191216.jpg
+    creator:
+      - Infinity Ward
+      - Activision Blizzard
+    country: []
+    date: 2026-12-09
+    id: ""
+    rating: 8
+    review: 本作是IW对旗下的经典系列《现代战争》的现代化重启的首部作品。枪械手感顶级手感一流，画质惊人，甚至由于gunplay过于出色，由此衍生出了短视频平台的“男生减速带”系列。本作的主线流程游戏性很高，自清门户等关卡早已成为人尽皆知的破圈任务。但主线剧情中抹黑俄军、美化自己过于强烈，与现实中美军的无耻行为形成很鲜明的对照，颇具讽刺意味，因此虽然其他方面做得很出色，我也实在无法代入这个剧情故事。
+    reviewPostId: ""
+    tags:
+      - FPS
+      - 射击
+    title: 使命召唤16：现代战争
+    type: game
+    visible: true
+    year: "2019"
