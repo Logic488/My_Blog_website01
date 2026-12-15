@@ -374,6 +374,69 @@
           }
         ]
       }
+    },
+    {
+      "id": "leetcode005",
+      "title": "长度最小的子数组",
+      "date": "2026-12-15T13:42:58.395Z",
+      "updatedAt": "2026-12-15T13:42:58.395Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "给定一个含有 n 个正整数的数组和一个正整数 target 。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "leetcode006",
+      "title": "乘积小于K的子数组",
+      "date": "2026-12-15T13:45:00.032Z",
+      "updatedAt": "2026-12-15T13:45:00.032Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "给定一个整数数组 nums 和一个整数 k。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "leetcode007",
+      "title": "无重复字符的最长子串",
+      "date": "2026-12-15T13:47:49.595Z",
+      "updatedAt": "2026-12-15T13:47:49.595Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "给定一个字符串 s ，请你找出其中不含有重复字符的 最长 子串 的长度。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
     }
   ]
 }
