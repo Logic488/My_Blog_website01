@@ -27,7 +27,7 @@ items:
     country: []
     date: 2026-12-10
     id: ""
-    rating: 9.1
+    rating: 9.2
     review: 动作系统、画面表现、游戏细节超越时代，剧情饱受争议但个人认为合理，政治正确元素的确存在，双线叙事的节奏有些混乱，加上前作艾莉和乔尔的塑造过于出众，导致玩家无法喜爱并共情艾比这个新角色。总体表现依然是顶尖的好游戏。
     reviewPostId: game_passage3_TLOU2
     tags:
@@ -85,6 +85,7 @@ items:
       - 剧情
       - 潜行
       - 动作
+      - 解密
     title: 007:初露锋芒
     type: game
     visible: true
@@ -422,6 +423,7 @@ items:
       - 线性
       - 射击
       - 剧情
+      - 解密
     title: 神秘海域4：盗贼末路
     type: game
     visible: true
@@ -990,3 +992,38 @@ items:
     type: movie
     visible: true
     year: "2021"
+  - cover: asset://media/games/IMG_20261212_121931.jpg
+    creator:
+      - Hazelight Studios
+    country: []
+    date: 2026-12-15
+    id: ""
+    rating: 9.6
+    review: 养活无数主机游戏店的双人同屏合作游戏。以夫妻家庭矛盾为故事，展开的一系列奇幻冒险。游戏关卡创意十足，每一章节都有极富有想象力的关卡设计，解密和操作难度都适中，只要稍微有一点点游戏经验就可以得到很流畅的游戏体验。双人成行是所有双人合作游戏的标杆，或者可以说是双人合作游戏的最佳代名词。
+    reviewPostId: ""
+    tags:
+      - 双人
+      - 解密
+    title: 双人成行
+    type: game
+    visible: true
+    year: "2021"
+  - cover: asset://media/games/IMG_20261212_121951.jpg
+    creator:
+      - Hazelight Studios
+    country: []
+    date: 2026-12-15
+    id: ""
+    rating: 9.7
+    review: |-
+      《双人成行》工作室和制作人的全新力作。以奇幻小说家和科幻小说家为主角，分别穿越在科幻与奇幻的世界里冒险。想象力和创意，在如今游戏工业化、公式化的今天已经很少被提及了，但在《双影奇境》中，我被多到溢出来的想象力和创意彻底淹没，游戏中不停切换的科幻与奇幻世界，背景新颖，关卡机制设计合理且有新意，一个创意还没捂热乎，又马上切换到另一个精心设计的创意中，以至于有时让我舍不得离开当前的关卡，有一种太过奢侈浪费的感觉。
+
+      毋庸置疑，约瑟夫法尔斯和他的团队再次交出了双人合作游戏的满分答卷，将此类游戏的天花板继续往上突破。当朋友、情侣再次走进主机游戏店时，《双影奇境》毫无疑问会成为他们最热门的选择。
+    reviewPostId: ""
+    tags:
+      - 双人
+      - 解密
+    title: 双影奇境
+    type: game
+    visible: true
+    year: "2025"
