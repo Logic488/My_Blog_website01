@@ -490,6 +490,34 @@
           }
         ]
       }
+    },
+    {
+      "id": "movie001",
+      "title": "复仇者联盟5：毁灭之日",
+      "date": "2026-12-17T09:26:59.641Z",
+      "updatedAt": "2026-12-17T09:42:15.940Z",
+      "tags": [
+        "电影"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "主观评分 8.4/10",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic电影评测",
+            "path": "Logic电影评测"
+          }
+        ]
+      }
     }
   ]
 }

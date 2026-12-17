@@ -48,3 +48,13 @@ collections:
         description: 用于记录算法学习过程中的经典/易错/重点题目
     appendMode: start
     cover: asset://3d663155-92f9-402f-9a14-3307d179abfe.png
+  - name: Logic电影评测
+    description: 对于刚看完、有话想说的电影的长文评价
+    nodes:
+      - id: movie001
+        type: post
+    i18n:
+      zh-CN:
+        name: Logic电影评测
+        description: 对于刚看完、有话想说的电影的长文评价
+    cover: asset://IMG_20261217_174713.jpg
