@@ -492,6 +492,69 @@
       }
     },
     {
+      "id": "leetcode009",
+      "title": "寻找峰值",
+      "date": "2026-12-25T12:39:41.896Z",
+      "updatedAt": "2026-12-25T12:39:41.896Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "峰值元素是指其值严格大于左右相邻值的元素。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "leetcode010",
+      "title": "寻找旋转排序数组中的最小值",
+      "date": "2026-12-25T12:42:57.930Z",
+      "updatedAt": "2026-12-25T12:42:57.930Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "已知一个长度为 n 的数组，预先按照升序排列，经由 1 到 n 次 旋转 后，得到输入数组。例如，原数组 nums = [0,1,2,4,5,6,7] 在变化后可能得到： 若旋转 4 次，则可以得到 [4,5,6,7,0,1,2] 若旋转 7 次，则可以得到…",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "leetcode011",
+      "title": "搜索旋转排序数组",
+      "date": "2026-12-25T12:45:44.444Z",
+      "updatedAt": "2026-12-25T12:45:44.444Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "整数数组 nums 按升序排列，数组中的值 互不相同 。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
       "id": "movie001",
       "title": "复仇者联盟5：毁灭之日",
       "date": "2026-12-17T09:26:59.641Z",
