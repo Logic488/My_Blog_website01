@@ -510,7 +510,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "算法记录",
+            "path": "算法记录"
+          }
+        ]
+      }
     },
     {
       "id": "leetcode010",
@@ -531,7 +539,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "算法记录",
+            "path": "算法记录"
+          }
+        ]
+      }
     },
     {
       "id": "leetcode011",
@@ -552,7 +568,15 @@
         "$site$"
       ],
       "aiGenerated": false,
-      "type": "article"
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "算法记录",
+            "path": "算法记录"
+          }
+        ]
+      }
     },
     {
       "id": "movie001",

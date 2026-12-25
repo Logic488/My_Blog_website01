@@ -42,6 +42,12 @@ collections:
         type: post
       - id: leetcode008
         type: post
+      - id: leetcode009
+        type: post
+      - id: leetcode010
+        type: post
+      - id: leetcode011
+        type: post
     i18n:
       zh-CN:
         name: 算法记录
