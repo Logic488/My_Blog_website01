@@ -579,6 +579,64 @@
       }
     },
     {
+      "id": "leetcode012",
+      "title": "反转链表",
+      "date": "2026-12-29T14:17:56.545Z",
+      "updatedAt": "2026-12-29T14:17:56.545Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "给你单链表的头节点 head ，请你反转链表，并返回反转后的链表。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "算法记录",
+            "path": "算法记录"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leetcode013",
+      "title": "反转链表2",
+      "date": "2026-12-29T14:18:09.024Z",
+      "updatedAt": "2026-12-29T14:18:09.024Z",
+      "tags": [
+        "学习",
+        "算法"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "给你单链表的头指针 head 和两个整数 left 和 right ，其中 left 示例",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "算法记录",
+            "path": "算法记录"
+          }
+        ]
+      }
+    },
+    {
       "id": "movie001",
       "title": "复仇者联盟5：毁灭之日",
       "date": "2026-12-17T09:26:59.641Z",
