@@ -54,6 +54,14 @@ collections:
         type: post
       - id: leetcode014
         type: post
+      - id: leetcode015
+        type: post
+      - id: leetcode016
+        type: post
+      - id: leetcode017
+        type: post
+      - id: leetcode018
+        type: post
     i18n:
       zh-CN:
         name: 算法记录
