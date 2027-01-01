@@ -78,3 +78,13 @@ collections:
         name: Logic电影评测
         description: 对于刚看完、有话想说的电影的长文评价
     cover: asset://IMG_20261217_174713.jpg
+  - name: Logic阅读日记
+    description: 记录阅读读后感
+    nodes:
+      - id: book001
+        type: post
+    i18n:
+      zh-CN:
+        name: Logic阅读日记
+        description: 记录阅读读后感
+    cover: asset://0f37db2f7285c6f36cd372a58f60cdaa.jpg

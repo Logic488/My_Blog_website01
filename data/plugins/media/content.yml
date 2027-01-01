@@ -1044,3 +1044,19 @@ items:
     type: movie
     visible: true
     year: "2026"
+  - cover: asset://media/books/a0482a2ff211f77a63c3474cbcf24541.jpg
+    creator:
+      - Orson Scott Card
+    country:
+      - 美国
+    date: 2027-01-01
+    id: ""
+    rating: 8
+    review: ""
+    reviewPostId: book001
+    tags:
+      - 科幻
+    title: 安德的游戏
+    type: book
+    visible: true
+    year: "1985"

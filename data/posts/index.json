@@ -2,6 +2,34 @@
   "indexVersion": 2,
   "posts": [
     {
+      "id": "book001",
+      "title": "《安德的游戏》",
+      "date": "2027-01-01T13:03:38.930Z",
+      "updatedAt": "2027-01-01T13:03:38.930Z",
+      "tags": [
+        "书"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "published",
+      "summary": "在阅读本书之前，我很早就看过本书改编的同名电影《安德的游戏》，但电影叙事印象一般，并没有多少记忆点，只记得结尾的关键反转，但由于人物塑造一般，也并不能共情。阅读原著过后，感悟却大有不同。",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Logic阅读日记",
+            "path": "Logic阅读日记"
+          }
+        ]
+      }
+    },
+    {
       "id": "F1_passage1_2025wdc",
       "title": "关于2025赛季WDC归属的个人看法",
       "date": "2025-12-13T08:35:29.099Z",
