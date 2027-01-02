@@ -119,12 +119,13 @@
       "date": "2027-01-02T08:15:17.036Z",
       "updatedAt": "2027-01-02T08:15:17.036Z",
       "tags": [
-        "学习"
+        "学习",
+        "coursework"
       ],
       "featured": false,
       "lang": "en",
       "status": "published",
-      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "summary": "",
       "font": "sans",
       "author": "$site$",
       "authors": [

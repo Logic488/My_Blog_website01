@@ -1,14 +1,15 @@
 ---
 title: IAM Notes part 5
 date: 2027-01-02T08:15:17.036Z
-updatedAt: 2027-01-02T08:15:17.036Z
-tags: 学习
+updatedAt: 2027-01-02T08:24:04.471Z
+tags: 学习, coursework
 author: $site$
 aiGenerated: false
 status: published
 font: sans
 lang: en
 ---
+
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 5: Movement and motor control
