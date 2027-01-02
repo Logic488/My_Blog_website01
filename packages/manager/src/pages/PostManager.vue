@@ -60,10 +60,13 @@
         v-if="selectedCount > 0"
         :count-label="$t('post.selectedCount', { count: selectedCount })"
         :select-all-label="$t('post.selectAll')"
+        :publish-label="$t('post.publishSelected')"
+        :publish-disabled="selectedDraftCount === 0 || bulkPublishing"
         :delete-label="$t('post.deleteSelected')"
         :clear-label="$t('post.clearSelection')"
         :checked="allSelected"
         @select-all="toggleSelectAll"
+        @publish="bulkPublish"
         @delete="bulkDelete"
         @clear="clearSelection"
       />
@@ -121,6 +124,13 @@
 
             <!-- Actions -->
             <div class="post-actions">
+              <!-- One-click publish: only drafts need it -->
+              <button v-if="getStatus(post.status) !== 'published'" class="publish-action-btn"
+                :disabled="publishingIds.has(post.id)" :title="$t('post.publishConfirmHint')"
+                @click.stop="publishOne(post)">
+                <span class="icon-svg" v-html="Icons.publish"></span>
+                <span class="publish-action-label">{{ publishingIds.has(post.id) ? $t('post.publishing') : $t('post.publishNow') }}</span>
+              </button>
               <button class="chr-fb-preview-btn" @click.stop="editPost(post.id)" :title="$t('post.table.edit')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                   stroke-linejoin="round">
@@ -147,6 +157,7 @@
 <script setup lang="ts">
 import { deleteDir, reindexPosts } from '../data/dataAccess'
 import { readPostIndex, writePostIndex } from '../data/postIndex'
+import { publishPost } from '../data/postPublish'
 import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { sortTags } from '../utils/tagUtils'
@@ -222,6 +233,88 @@ const allSelected = computed(() => {
 })
 
 const selectedCount = computed(() => selectedIds.value.size)
+
+// ── One-click publish ────────────────────────────────────────────────
+
+const publishingIds = ref<Set<string>>(new Set())
+const bulkPublishing = ref(false)
+
+const selectedDraftCount = computed(() =>
+  [...selectedIds.value].filter((id) => {
+    const post = posts.value.find((p) => p.id === id)
+    return post && getStatus(post.status) !== 'published'
+  }).length,
+)
+
+function setPublishing(id: string, active: boolean) {
+  const next = new Set(publishingIds.value)
+  if (active) next.add(id)
+  else next.delete(id)
+  publishingIds.value = next
+}
+
+function notifyPostUpdated() {
+  try { channel?.postMessage({ type: 'post-updated' }) } catch {}
+}
+
+/** Publish a single draft post: index.json + index.md status → published. */
+async function publishOne(post: Post) {
+  if (publishingIds.value.has(post.id)) return
+  setPublishing(post.id, true)
+  try {
+    const result = await publishPost(post.id)
+    if (!result.ok) throw new Error(result.error || '')
+    post.status = 'published'
+    showToast(t('post.publishSuccess', { title: post.title }), {
+      status: 'success', position: 'bottom-center', shape: 'capsule', duration: 3000,
+    })
+    notifyPostUpdated()
+  } catch (e: any) {
+    showToast(`${t('post.publishFailed')}${e?.message ? ': ' + e.message : ''}`, {
+      status: 'error', position: 'bottom-center', shape: 'capsule', duration: 4000,
+    })
+  } finally {
+    setPublishing(post.id, false)
+  }
+}
+
+/** Publish every draft in the current selection. */
+async function bulkPublish() {
+  if (bulkPublishing.value) return
+  const targets = [...selectedIds.value].filter((id) => {
+    const post = posts.value.find((p) => p.id === id)
+    return post && getStatus(post.status) !== 'published'
+  })
+  if (!targets.length) {
+    showToast(t('post.publishNothing'), {
+      status: 'warning', position: 'bottom-center', shape: 'capsule', duration: 3000,
+    })
+    return
+  }
+
+  bulkPublishing.value = true
+  let success = 0, failed = 0
+  try {
+    for (const id of targets) {
+      const post = posts.value.find((p) => p.id === id)
+      setPublishing(id, true)
+      try {
+        const result = await publishPost(id)
+        if (result.ok) {
+          if (post) post.status = 'published'
+          success++
+        } else { failed++ }
+      } catch { failed++ } finally { setPublishing(id, false) }
+    }
+  } finally { bulkPublishing.value = false }
+
+  const failedText = failed ? t('post.batchPublishFailedCount', { count: failed }) : ''
+  showToast(t('post.batchPublishResult', { success, failed: failedText }), {
+    status: failed ? 'warning' : 'success', position: 'bottom-center', shape: 'capsule', duration: 3000,
+  })
+  notifyPostUpdated()
+  clearSelection()
+}
 
 // ── Sidebar state ────────────────────────────────────────────────────
 
@@ -789,6 +882,51 @@ onUnmounted(() => {
 
 .delete-action:hover {
   background: var(--status-error) !important;
+  color: #fff !important;
+}
+
+/* ── One-click publish button ──────────────────────────────────────── */
+
+.publish-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.publish-action-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.publish-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.publish-action-btn svg,
+.publish-action-btn .icon-svg {
+  width: 15px;
+  height: 15px;
+}
+
+:deep(.batch-publish-btn) {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+:deep(.batch-publish-btn:hover:not(:disabled)) {
+  background: var(--accent) !important;
   color: #fff !important;
 }
 

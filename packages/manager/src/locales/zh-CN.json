@@ -533,10 +533,17 @@
     "selectAll": "全选",
     "clearSelection": "取消选择",
     "publishSelected": "批量发布",
+    "publishNow": "一键发布",
+    "publishing": "发布中…",
+    "publishSuccess": "已发布：{title}",
+    "publishFailed": "发布失败",
+    "publishNothing": "选中的文章里没有草稿",
+    "publishConfirmHint": "把草稿状态改为已发布（同时更新 index.md 与 index.json）",
     "unpublishSelected": "批量取消发布",
     "deleteSelected": "批量删除",
     "batchDeleteConfirm": "确定删除 {count} 篇文章？",
     "batchPublishResult": "{success} 篇成功{failed}",
+    "batchPublishFailedCount": "，{count} 篇失败",
     "batchDeleteResult": "{success} 篇已删除{failed}"
   },
   "search": {

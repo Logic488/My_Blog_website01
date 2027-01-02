@@ -9,10 +9,7 @@ reading-experience:
     mobileTocControl: true
   endOfArticle:
     share: true
-    shareChannels:
-      - twitter
-      - linkedin
-      - weibo
+    shareChannels: []
     prevNextMode: both
     prevNextScope: collection
     prevNext: true

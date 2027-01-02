@@ -527,10 +527,17 @@
     "selectAll": "Select All",
     "clearSelection": "Clear",
     "publishSelected": "Publish Selected",
+    "publishNow": "Publish Now",
+    "publishing": "Publishing…",
+    "publishSuccess": "Published: {title}",
+    "publishFailed": "Publish failed",
+    "publishNothing": "No draft posts in the selection",
+    "publishConfirmHint": "Set the draft status to published (updates index.md and index.json)",
     "unpublishSelected": "Unpublish",
     "deleteSelected": "Delete Selected",
     "batchDeleteConfirm": "Delete {count} selected posts?",
     "batchPublishResult": "{success} published{failed}",
+    "batchPublishFailedCount": ", {count} failed",
     "batchDeleteResult": "{success} deleted{failed}"
   },
   "search": {

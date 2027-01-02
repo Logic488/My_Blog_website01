@@ -6,6 +6,10 @@
       {{ selectAllLabel }}
     </label>
     <div class="batch-actions">
+      <button v-if="publishLabel" class="chr-fb-btn batch-publish-btn" type="button" :disabled="publishDisabled" @click="$emit('publish')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <span class="label">{{ publishLabel }}</span>
+      </button>
       <button class="chr-fb-btn batch-delete-btn" type="button" :disabled="deleteDisabled" @click="$emit('delete')">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
         <span class="label">{{ deleteLabel }}</span>
@@ -25,10 +29,15 @@ withDefaults(defineProps<{
   clearLabel: string
   checked?: boolean
   deleteDisabled?: boolean
+  /** 可选的发布按钮：不传 publishLabel 就不显示（其它列表页不受影响） */
+  publishLabel?: string
+  publishDisabled?: boolean
 }>(), {
   checked: false,
   deleteDisabled: false,
+  publishLabel: '',
+  publishDisabled: false,
 })
 
-defineEmits<{ 'select-all': []; delete: []; clear: [] }>()
+defineEmits<{ 'select-all': []; delete: []; clear: []; publish: [] }>()
 </script>
