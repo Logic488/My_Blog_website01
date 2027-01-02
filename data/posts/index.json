@@ -33,14 +33,74 @@
       "id": "course001",
       "title": "IAM Notes part 1",
       "date": "2027-01-02T07:59:57.047Z",
-      "updatedAt": "2027-01-02T07:59:57.047Z",
+      "updatedAt": "2027-01-02T08:03:04.778Z",
       "tags": [
         "学习"
       ],
       "featured": false,
-      "lang": "zh-CN",
+      "lang": "en",
+      "status": "draft",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "course002",
+      "title": "IAM Notes part 2",
+      "date": "2027-01-02T08:02:33.160Z",
+      "updatedAt": "2027-01-02T08:02:33.160Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "en",
+      "status": "draft",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "course003",
+      "title": "IAM Notes part 3",
+      "date": "2027-01-02T08:08:45.981Z",
+      "updatedAt": "2027-01-02T08:08:45.981Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "en",
       "status": "draft",
       "summary": "",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "course004",
+      "title": "IAM Notes part 4",
+      "date": "2027-01-02T08:13:12.731Z",
+      "updatedAt": "2027-01-02T08:13:12.731Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "en",
+      "status": "draft",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
       "font": "sans",
       "author": "$site$",
       "authors": [
