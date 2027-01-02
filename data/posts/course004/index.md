@@ -1,14 +1,15 @@
 ---
 title: IAM Notes part 4
 date: 2027-01-02T08:13:12.731Z
-updatedAt: 2027-01-02T08:13:12.731Z
-tags: 学习
+updatedAt: 2027-01-02T08:23:50.050Z
+tags: 学习, coursework
 author: $site$
 aiGenerated: false
 status: published
 font: sans
 lang: en
 ---
+
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 1: navigation.
