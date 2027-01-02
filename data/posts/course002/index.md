@@ -1,14 +1,15 @@
 ---
 title: IAM Notes part 2
 date: 2027-01-02T08:02:33.160Z
-updatedAt: 2027-01-02T08:02:33.160Z
-tags: 学习
+updatedAt: 2027-01-02T08:23:16.999Z
+tags: 学习, coursework
 author: $site$
 aiGenerated: false
 status: published
 font: sans
 lang: en
 ---
+
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 2: collective intelligence, modelling and agent-based models.
