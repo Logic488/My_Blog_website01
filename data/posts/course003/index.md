@@ -1,14 +1,15 @@
 ---
 title: IAM Notes part 3
 date: 2027-01-02T08:08:45.981Z
-updatedAt: 2027-01-02T08:13:41.570Z
-tags: 学习
+updatedAt: 2027-01-02T08:23:33.976Z
+tags: 学习, coursework
 author: $site$
 aiGenerated: false
 status: published
 font: sans
 lang: en
 ---
+
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 3: active vision.
