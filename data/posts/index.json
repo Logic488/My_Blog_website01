@@ -30,6 +30,26 @@
       }
     },
     {
+      "id": "course001",
+      "title": "IAM Notes part 1",
+      "date": "2027-01-02T07:59:57.047Z",
+      "updatedAt": "2027-01-02T07:59:57.047Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "zh-CN",
+      "status": "draft",
+      "summary": "",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
       "id": "F1_passage1_2025wdc",
       "title": "关于2025赛季WDC归属的个人看法",
       "date": "2025-12-13T08:35:29.099Z",
