@@ -5,16 +5,13 @@ updatedAt: 2027-01-02T08:13:12.731Z
 tags: 学习
 author: $site$
 aiGenerated: false
-status: draft
+status: published
 font: sans
 lang: en
 ---
-
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 1: navigation.
-
-
 
 # Topic 6 Navigation
 
@@ -22,9 +19,7 @@ Topics in part 1: navigation.
 
 **Path integration (PI)** allows an animal to track its coordinates relative to its nest and thus return home along a direct path without prior knowledge of the terrain.
 
-
 ![image1.png](image1.png)
-
 
 Instead of remembering all the vectors of the path, it simply keeps adding the latest segment walked to a home vector, then returns home directly by following the negative of the home vector.
 
@@ -41,8 +36,6 @@ Ants use views as a visual compass; views recall actions rather than locations. 
 
 Familiarity-based route navigation: no need for localization; you do not need to know where you are.
 
-
-
 ## Learning walks (ants) and learning flights (bees)
 
 When ants first leave home, they walk around the nest to collect and store images of the surroundings. Later, when they return home, these images (snapshots) can correct the errors of path integration and make it easier to find home.
@@ -51,9 +44,7 @@ About insect visual navigation: insects never need to know where they are; this 
 
 Insects do not combine learned visual information with idiothetically generated information.
 
-
 ![image2.png](image2.png)
-
 
 ## Combining information
 
@@ -63,9 +54,7 @@ I have two position measurements from two devices, both uncertain.
 2. Take the average of the estimates, but this ignores uncertainty.
 3. Take a weighted average of the estimates: the more confident I am, the more weight I give to the guess. Uses all information.
 
-
 ![image3.png](image3.png)
-
 
 ## SLAM
 

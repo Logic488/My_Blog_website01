@@ -5,16 +5,13 @@ updatedAt: 2027-01-02T08:02:33.160Z
 tags: 学习
 author: $site$
 aiGenerated: false
-status: draft
+status: published
 font: sans
 lang: en
 ---
-
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 2: collective intelligence, modelling and agent-based models.
-
-
 
 # Topic 3 Collective Intelligence
 
@@ -25,8 +22,6 @@ Interactions among the system's components are executed using **only local infor
 1. **Lots of agents.**
 2. **Agents interact with each other.**
 3. **Only local information.**
-
-
 
 **Stigmergy**: Coordination between agents or actions through a trace left in the environment.
 
@@ -44,8 +39,6 @@ Interactions among the system's components are executed using **only local infor
 4. Social biases
 
 ﻿
-
-
 
 # Topic 4 Modelling and agent-based models
 

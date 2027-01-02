@@ -5,20 +5,15 @@ updatedAt: 2027-01-02T08:13:41.570Z
 tags: 学习
 author: $site$
 aiGenerated: false
-status: draft
+status: published
 font: sans
 lang: en
 ---
-
 IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.
 
 Topics in part 3: active vision.
 
-
-
-
-
-# Topic 5 Active vision 
+# Topic 5 Active vision
 
 (vision is an active process) Vision guides behaviour ⇔ behaviour structures vision.
 
@@ -49,13 +44,9 @@ Direct Perception: The information is given to you directly and can often be eas
 
 ### Elementary Motion Detectors (EMD).
 
-
 ![image1.png](image1.png)
 
-
 ![image.png](image.png)
-
-
 
 - Correlation is implemented by multiplication of the delayed signal.
 

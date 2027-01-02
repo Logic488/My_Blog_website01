@@ -35,12 +35,13 @@
       "date": "2027-01-02T07:59:57.047Z",
       "updatedAt": "2027-01-02T08:03:04.778Z",
       "tags": [
-        "学习"
+        "学习",
+        "coursework"
       ],
       "featured": false,
       "lang": "en",
-      "status": "draft",
-      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "status": "published",
+      "summary": "",
       "font": "sans",
       "author": "$site$",
       "authors": [
@@ -59,7 +60,7 @@
       ],
       "featured": false,
       "lang": "en",
-      "status": "draft",
+      "status": "published",
       "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
       "font": "sans",
       "author": "$site$",
@@ -73,14 +74,14 @@
       "id": "course003",
       "title": "IAM Notes part 3",
       "date": "2027-01-02T08:08:45.981Z",
-      "updatedAt": "2027-01-02T08:08:45.981Z",
+      "updatedAt": "2027-01-02T08:13:41.570Z",
       "tags": [
         "学习"
       ],
       "featured": false,
       "lang": "en",
-      "status": "draft",
-      "summary": "",
+      "status": "published",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
       "font": "sans",
       "author": "$site$",
       "authors": [
@@ -99,7 +100,47 @@
       ],
       "featured": false,
       "lang": "en",
-      "status": "draft",
+      "status": "published",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "course005",
+      "title": "IAM Notes part 5",
+      "date": "2027-01-02T08:15:17.036Z",
+      "updatedAt": "2027-01-02T08:15:17.036Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "en",
+      "status": "published",
+      "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
+      "font": "sans",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "course006",
+      "title": "IAM Notes part 6",
+      "date": "2027-01-02T08:17:01.416Z",
+      "updatedAt": "2027-01-02T08:17:01.416Z",
+      "tags": [
+        "学习"
+      ],
+      "featured": false,
+      "lang": "en",
+      "status": "published",
       "summary": "IAM Notes series records notes for the course Intelligence in Animals and Machines. Each part contains one or two lectures/topics.",
       "font": "sans",
       "author": "$site$",
